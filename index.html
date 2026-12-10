@@ -364,6 +364,91 @@ h2.display{font-size:calc(var(--u)*7)}
   .pricebox .plan{padding:0 calc(var(--u)*4)}
   .hint{display:none}
 }
+
+/* ---------- checklist de reserva ---------- */
+.sk .bg{background:radial-gradient(circle at 80% 30%,#14521a 0,var(--navy) 58%)}
+.cl{display:flex;flex-direction:column;gap:calc(var(--u)*1.3);margin-top:calc(var(--u)*2.6)}
+.cli{display:flex;align-items:center;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*1.9);font-weight:700;line-height:1.3}
+.cli .bx{flex:none;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:calc(var(--u)*.9);border:3px solid var(--lime);display:grid;place-items:center;background:rgba(198,244,50,.08)}
+.cli .bx svg{width:70%;height:70%;stroke:var(--navy);stroke-width:4;fill:none;stroke-dasharray:30;stroke-dashoffset:30}
+.slide.active .cli .bx{animation:boxOn .4s ease both;animation-delay:calc(var(--d)*1s + .5s)}
+.slide.active .cli .bx svg{animation:tick .45s ease both;animation-delay:calc(var(--d)*1s + .65s)}
+@keyframes boxOn{to{background:var(--lime)}}
+@keyframes tick{to{stroke-dashoffset:0}}
+.cli small{display:block;font-weight:500;font-size:.78em;color:rgba(255,255,255,.7)}
+.phone{justify-self:center;width:100%;max-width:calc(var(--u)*44);background:#fff;color:var(--navy);border-radius:calc(var(--u)*4);padding:calc(var(--u)*2.4) calc(var(--u)*2.4) calc(var(--u)*2.6);box-shadow:0 0 0 calc(var(--u)*1) #1d1640,0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.6);position:relative}
+.phone .top{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:calc(var(--u)*1.5)}
+.phone .top img{height:calc(var(--u)*3.4)}
+.phone .ttl{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.8);line-height:1;margin-top:calc(var(--u)*1.2)}
+.phone .sub{font-size:calc(var(--u)*1.3);color:#6a6588;font-weight:600;margin-top:calc(var(--u)*.4)}
+.dlist{display:flex;flex-direction:column;gap:calc(var(--u)*.7);margin-top:calc(var(--u)*1.6)}
+.dl{display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-radius:calc(var(--u)*1.2);background:#f3f2f8;font-weight:700;font-size:calc(var(--u)*1.55);transition:all .35s var(--ease)}
+.dl .cb{flex:none;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);border-radius:calc(var(--u)*.7);border:2.5px solid #c9c5dc;display:grid;place-items:center;transition:all .3s}
+.dl .cb svg{width:72%;height:72%;stroke:#fff;stroke-width:4;fill:none;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s .1s}
+.dl .ss{margin-left:auto;font-size:calc(var(--u)*1.2);color:#8a85a6;font-weight:700;opacity:0;transition:opacity .3s}
+.dl.on{background:#ecfbd0;transform:scale(1.03)}
+.dl.on .cb{background:var(--club);border-color:var(--club)}
+.dl.on .cb svg{stroke-dashoffset:0}
+.dl.on .ss{opacity:1;color:var(--club)}
+.cnt{display:flex;justify-content:space-between;align-items:center;margin-top:calc(var(--u)*1.4);font-weight:800;font-size:calc(var(--u)*1.5)}
+.cnt b{font-family:"Baloo";font-size:calc(var(--u)*2.4);color:var(--club)}
+.cbtn{margin-top:calc(var(--u)*1.2);width:100%;border:0;border-radius:99px;padding:calc(var(--u)*1.2);font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.2);color:#fff;background:#c9c5dc;transition:all .3s}
+.cbtn.ready{background:linear-gradient(180deg,var(--orange2),var(--orange))}
+.cbtn.press{transform:scale(.94)}
+.toast{position:absolute;left:50%;bottom:calc(var(--u)*-3.4);transform:translate(-50%,40%) scale(.6);opacity:0;background:var(--club);color:#fff;font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.6);padding:calc(var(--u)*1.1) calc(var(--u)*2.6);border-radius:99px;white-space:nowrap;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.4),0 0 0 calc(var(--u)*.6) var(--lime);transition:all .5s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* ---------- convidados ---------- */
+.sg .bg{background:linear-gradient(135deg,#7a2bd6 0,#4b1aa6 45%,#1a0b55 100%)}
+.guests{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:calc(var(--u)*4);align-items:center;width:100%}
+.g5{position:relative;justify-self:center;width:100%;max-width:calc(var(--u)*56);aspect-ratio:1;display:grid;place-items:center}
+.g5 .huge{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*30);line-height:.8;color:var(--lime);text-shadow:0 calc(var(--u)*1.2) 0 rgba(0,0,0,.25),0 0 calc(var(--u)*6) rgba(198,244,50,.45);position:relative;z-index:2}
+.g5 .orbit{position:absolute;inset:0;animation:spin 30s linear infinite}
+.gst{position:absolute;width:calc(var(--u)*11);height:calc(var(--u)*11);margin:calc(var(--u)*-5.5);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--u)*5.2);background:#fff;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.35),0 0 0 calc(var(--u)*.7) var(--c);opacity:0}
+.gst span{display:block;animation:spin 30s linear infinite reverse}
+.slide.active .gst{animation:pop .7s var(--ease) both;animation-delay:calc(.5s + var(--i)*.28s)}
+.gst .nn{position:absolute;top:calc(var(--u)*-.6);right:calc(var(--u)*-.6);width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;background:var(--c);color:var(--navy);font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2);display:grid;place-items:center}
+.sg .kicker{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}.sg .kicker i{background:var(--lime)}
+.sg h2.display{font-size:calc(var(--u)*7.4)}
+.ticket{display:inline-flex;align-items:center;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.6);background:#fff;color:var(--navy);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);font-weight:800;font-size:calc(var(--u)*1.8);position:relative;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.3)}
+.ticket b{font-family:"Baloo";font-size:calc(var(--u)*3.2);color:var(--orange)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:calc(var(--u)*2);height:calc(var(--u)*2);border-radius:50%;background:#3d1890;transform:translateY(-50%)}
+.ticket::before{left:calc(var(--u)*-1)}.ticket::after{right:calc(var(--u)*-1)}
+.fine{margin-top:calc(var(--u)*1.6);font-size:calc(var(--u)*1.4);color:rgba(255,255,255,.7);font-weight:600}
+@media (max-aspect-ratio:4/5){
+  .guests{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*2);text-align:center}
+  .g5{max-width:calc(var(--u)*40)}
+  .g5 .huge{font-size:calc(var(--u)*22)}
+  .gst{width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);margin:calc(var(--u)*-4.3);font-size:calc(var(--u)*4)}
+  .sg h2.display{font-size:calc(var(--u)*6.6)}
+  .sk h2.display{font-size:calc(var(--u)*5.6)}
+  .cl{gap:calc(var(--u)*.9);margin-top:calc(var(--u)*1.6);text-align:left}
+  .cli{font-size:calc(var(--u)*1.7)}
+  .cli .bx{width:calc(var(--u)*3);height:calc(var(--u)*3)}
+  .phone{max-width:calc(var(--u)*40);padding:calc(var(--u)*1.8) calc(var(--u)*2)}
+  .dl{padding:calc(var(--u)*.55) calc(var(--u)*1.2)}
+  .dlist{gap:calc(var(--u)*.5);margin-top:calc(var(--u)*1)}
+  .phone .ttl{font-size:calc(var(--u)*2.4)}
+}
+
+.phone{padding:calc(var(--u)*1.8) calc(var(--u)*2.2) calc(var(--u)*2)}
+.phone .top img{height:calc(var(--u)*2.8)}
+.phone .ttl{font-size:calc(var(--u)*2.4);margin-top:calc(var(--u)*.8)}
+.dlist{gap:calc(var(--u)*.45);margin-top:calc(var(--u)*1.1)}
+.dl{padding:calc(var(--u)*.45) calc(var(--u)*1.1);font-size:calc(var(--u)*1.4)}
+.dl .cb{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3)}
+.cnt{margin-top:calc(var(--u)*1)}
+.cbtn{padding:calc(var(--u)*.9);font-size:calc(var(--u)*2)}
+.toast{bottom:calc(var(--u)*1.6)}
+.sk h2.display{font-size:calc(var(--u)*6.4)}
+@media (max-aspect-ratio:4/5){
+  .g5{max-width:calc(var(--u)*33)}
+  .g5 .huge{font-size:calc(var(--u)*18)}
+  .gst{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);margin:calc(var(--u)*-3.7);font-size:calc(var(--u)*3.4)}
+  .gst .nn{width:calc(var(--u)*3);height:calc(var(--u)*3);font-size:calc(var(--u)*1.6)}
+  .ticket{margin-top:calc(var(--u)*1.8)}
+  .sk h2.display{font-size:calc(var(--u)*5.6)}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -442,6 +527,37 @@ h2.display{font-size:calc(var(--u)*7)}
   </div>
 </section>
 
+<!-- CHECKLIST DE RESERVA -->
+<section class="slide sk" data-title="Reserva na Área do Cliente">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:34vmax;height:34vmax;background:#22c33a;right:-12vmax;top:-10vmax;opacity:.4"></div>
+  </div>
+  <div class="shape star" style="width:4vmin;height:4vmin;background:var(--amber);left:4%;bottom:16%;--t:6s"></div>
+  <div class="content">
+    <div class="split">
+      <div>
+        <span class="kicker a" style="--d:0"><i></i>Área do Cliente</span>
+        <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Marcou, <span class="hl-g">reservou,</span> <span class="hl-o">pulou!</span></h2>
+        <div class="cl">
+          <div class="cli a" style="--d:.3;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A agenda abre toda segunda-feira<small>e vale até o domingo da mesma semana</small></span></div>
+          <div class="cli a" style="--d:.55;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Escolha até 3 dias por semana<small>em qualquer combinação, de segunda a domingo</small></span></div>
+          <div class="cli a" style="--d:.8;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Até 3 sessões em cada dia agendado<small>no horário de funcionamento do parque</small></span></div>
+          <div class="cli a" style="--d:1.05;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Confirme e pronto: é só vir pular!</span></div>
+        </div>
+      </div>
+      <div class="phone a" id="phone" style="--d:.25;--an:pop">
+        <div class="top"><img src="assets/favicon.png" alt=""><span style="color:#6a6588">Área do Cliente</span></div>
+        <div class="ttl">Escolha seus dias</div>
+        <div class="sub">Agenda desta semana · até 3 dias</div>
+        <div class="dlist"><div class="dl" data-i="0"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Segunda<span class="ss">3 sessões</span></div><div class="dl" data-i="1"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Terça<span class="ss">3 sessões</span></div><div class="dl" data-i="2"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quarta<span class="ss">3 sessões</span></div><div class="dl" data-i="3"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quinta<span class="ss">3 sessões</span></div><div class="dl" data-i="4"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sexta<span class="ss">3 sessões</span></div><div class="dl" data-i="5"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sábado<span class="ss">3 sessões</span></div><div class="dl" data-i="6"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Domingo<span class="ss">3 sessões</span></div></div>
+        <div class="cnt"><span>Dias escolhidos</span><b><span id="dcount">0</span>/3</b></div>
+        <button class="cbtn" id="cbtn" tabindex="-1">Confirmar reserva</button>
+        <div class="toast" id="toast">✅ Reserva confirmada!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 4 · BENEFÍCIOS -->
 <section class="slide s4" data-title="Benefícios">
   <div class="bg"><div class="grid"></div>
@@ -461,6 +577,27 @@ h2.display{font-size:calc(var(--u)*7)}
       <div class="ben a" style="--d:.7;--an:pop;--c:#7a2bd6"><span class="emoji" style="--dl:-1.5s">🎉</span><div class="big" data-count="12">0</div><h4>meses de diversão</h4><p>Um ano inteiro de Clube Ujump.</p></div>
     </div>
   </div></div>
+</section>
+
+<!-- CONVIDADOS -->
+<section class="slide sg" data-title="5 convidados por mês" data-confetti="1">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:32vmax;height:32vmax;background:#ff6a00;left:-10vmax;bottom:-14vmax;opacity:.45"></div>
+  </div>
+  <div class="shape dot" style="width:2.6vmin;height:2.6vmin;background:var(--lime);right:8%;top:14%;--t:5s"></div>
+  <div class="shape star" style="width:4.6vmin;height:4.6vmin;background:var(--amber);right:46%;bottom:12%;--t:7s"></div>
+  <div class="content">
+    <div class="guests">
+      <div class="g5 a" style="--d:.1;--an:pop"><div class="orbit"><div class="gst" style="left:50.0%;top:8.0%;--c:var(--lime);--i:0"><span>🧒</span><b class="nn">1</b></div><div class="gst" style="left:89.9%;top:37.0%;--c:var(--orange2);--i:1"><span>👧</span><b class="nn">2</b></div><div class="gst" style="left:74.7%;top:84.0%;--c:#5fb6ff;--i:2"><span>👦</span><b class="nn">3</b></div><div class="gst" style="left:25.3%;top:84.0%;--c:var(--amber);--i:3"><span>🧑</span><b class="nn">4</b></div><div class="gst" style="left:10.1%;top:37.0%;--c:#ff4fa3;--i:4"><span>👩</span><b class="nn">5</b></div></div><div class="huge" data-count="5">0</div></div>
+      <div>
+        <span class="kicker a" style="--d:0"><i></i>Exclusivo do Plano Anual</span>
+        <h2 class="display a" style="--d:.15;margin-top:calc(var(--u)*1.6)">Leve <span class="hl-g">5 convidados</span> todos os meses</h2>
+        <p class="lead a" style="--d:.3;margin-top:calc(var(--u)*1.6);color:#fff">Amigos, primos, colegas da escola: são 5 convites por mês para levar quem você quiser.</p>
+        <div class="ticket a" style="--d:.5;--an:pop">🎟️ <b>5</b> convites por mês</div>
+        <p class="fine a" style="--d:.65">Conforme regras do Clube.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 5 · PREÇO -->
@@ -646,18 +783,34 @@ const CTA_URL = "https://ingressosujump.com.br/a/A5E4CB1";
     const show=()=>{days.forEach(d=>d.classList.remove('on'));combos[k%combos.length].forEach((i,j)=>setTimeout(()=>days[i].classList.add('on'),j*180));k++};
     setTimeout(show,900); s._w=setInterval(show,2600);
   }
+
+  function booking(s){
+    const rows=[...s.querySelectorAll('.dl')]; if(!rows.length) return;
+    const cnt=s.querySelector('#dcount'), btn=s.querySelector('#cbtn'), toast=s.querySelector('#toast');
+    (s._bt||[]).forEach(clearTimeout); s._bt=[];
+    const combos=[[1,3,5],[0,2,6],[4,5,6]]; s._k=(s._k||0);
+    const run=()=>{
+      rows.forEach(r=>r.classList.remove('on')); cnt.textContent='0'; btn.classList.remove('ready','press'); toast.classList.remove('show');
+      const c=combos[s._k++%combos.length]; const T=t=>s._bt.push(setTimeout(t[1],t[0]));
+      c.forEach((d,j)=>T([1400+j*700,()=>{rows[d].classList.add('on');cnt.textContent=j+1; if(j===2) btn.classList.add('ready')}]));
+      T([1400+3*700+400,()=>btn.classList.add('press')]);
+      T([1400+3*700+650,()=>{btn.classList.remove('press');toast.classList.add('show')}]);
+      T([1400+3*700+4200,run]);
+    };
+    run();
+  }
   function go(i){
     if(i<0||i>=slides.length||i===cur||lock) return;
     lock=true; setTimeout(()=>lock=false,450);
-    slides.forEach((s,j)=>{s.classList.toggle('active',j===i);s.classList.toggle('before',j<i); if(j!==i) clearInterval(s._w)});
+    slides.forEach((s,j)=>{s.classList.toggle('active',j===i);s.classList.toggle('before',j<i); if(j!==i){clearInterval(s._w);(s._bt||[]).forEach(clearTimeout)}});
     cur=i;
     [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===i));
     prog.style.width=((i+1)/slides.length*100)+'%';
     const s=slides[i];
     // reinicia animações
     s.querySelectorAll('.a,.mo').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
-    counters(s); week(s);
-    if(s.dataset.confetti) setTimeout(()=>confetti(s.classList.contains('s6')?260:160),s.classList.contains('s6')?700:900);
+    counters(s); week(s); booking(s);
+    if(s.dataset.confetti) setTimeout(()=>confetti(s.classList.contains('s6')?260:160),s.classList.contains('s6')?700:(s.classList.contains('sg')?2000:900));
     history.replaceState(null,'','#'+(i+1));
   }
   const next=()=>go(cur+1), prev=()=>go(cur-1);
@@ -671,7 +824,7 @@ const CTA_URL = "https://ingressosujump.com.br/a/A5E4CB1";
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
     else if(e.key==='Home') go(0); else if(e.key==='End') go(slides.length-1);
     else if(e.key==='f'||e.key==='F') toggleFS();
-    else if(/^[1-9]$/.test(e.key)) go(+e.key-1);
+    else if(/^[0-9]$/.test(e.key)) go(e.key==='0'?9:+e.key-1);
     hideHint();
   });
   // clique: metade direita avança, esquerda volta
