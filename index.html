@@ -449,6 +449,61 @@ h2.display{font-size:calc(var(--u)*7)}
   .ticket{margin-top:calc(var(--u)*1.8)}
   .sk h2.display{font-size:calc(var(--u)*5.6)}
 }
+
+/* ---------- capa: dino + criança pulando ---------- */
+.cov-dino{position:absolute;z-index:3;width:34%;left:-6%;bottom:-2%;transform-origin:50% 100%;animation:dinoJump 1.3s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*1.2) rgba(0,0,0,.45))}
+@keyframes dinoJump{0%,100%{transform:translateY(0) scale(1.06,.92)}12%{transform:translateY(0) scale(1)}50%{transform:translateY(-38%) rotate(-6deg)}88%{transform:translateY(0) scale(1)}}
+.cov-kid{position:absolute;z-index:3;width:26%;right:-3%;bottom:-3%;filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*1.2) rgba(0,0,0,.45))}
+.kid{width:100%;height:auto;display:block;overflow:visible}
+.kid-body{animation:kidJump 1s cubic-bezier(.45,0,.55,1) infinite;transform-origin:70px 170px}
+@keyframes kidJump{0%,100%{transform:translateY(22px) scaleY(.94)}50%{transform:translateY(-58px)}}
+.arm-l{transform-origin:52px 78px;animation:armL 1s ease-in-out infinite}
+.arm-r{transform-origin:88px 78px;animation:armR 1s ease-in-out infinite}
+@keyframes armL{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(18deg)}}
+@keyframes armR{0%,100%{transform:rotate(35deg)}50%{transform:rotate(-18deg)}}
+.leg-l{transform-origin:60px 128px;animation:legL 1s ease-in-out infinite}
+.leg-r{transform-origin:80px 128px;animation:legR 1s ease-in-out infinite}
+@keyframes legL{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+@keyframes legR{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+.tramp-mat{transform-origin:70px 206px;animation:mat 1s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes mat{0%,100%{transform:scaleY(1.9) translateY(4px)}20%,80%{transform:none}}
+
+/* ---------- preço simples ---------- */
+.pwrap{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.sp h2.display{font-size:calc(var(--u)*5.4);margin-top:calc(var(--u)*1.6)}
+.pstage{position:relative;margin-top:calc(var(--u)*1.4);padding:calc(var(--u)*3) calc(var(--u)*7) calc(var(--u)*2.4);display:flex;flex-direction:column;align-items:center}
+.burst{position:absolute;left:50%;top:50%;width:calc(var(--u)*64);height:calc(var(--u)*64);margin:calc(var(--u)*-32);border-radius:50%;background:repeating-conic-gradient(rgba(255,170,40,.16) 0 9deg,transparent 9deg 18deg);mask-image:radial-gradient(circle,#000 25%,transparent 70%);-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 70%);animation:spin 26s linear infinite;z-index:-1}
+.pbig{display:flex;align-items:flex-start;font-family:"Baloo";font-weight:800;line-height:.8;animation:breathe 2.6s ease-in-out 2s infinite}
+.pbig .cur{font-size:calc(var(--u)*6);color:var(--orange);margin-top:calc(var(--u)*2.4);margin-right:calc(var(--u)*1)}
+.pbig .val{font-size:calc(var(--u)*24);letter-spacing:-.03em;background:linear-gradient(180deg,#fff 30%,#ffd9a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 calc(var(--u)*.8) 0 rgba(255,106,0,.55))}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045) rotate(-1deg)}}
+.pmes{margin-top:calc(var(--u)*1.2);font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*4);color:var(--lime);background:rgba(198,244,50,.1);border:2px solid rgba(198,244,50,.45);padding:calc(var(--u)*.3) calc(var(--u)*3);border-radius:99px;transform:rotate(-2deg)}
+.pchips{display:flex;gap:calc(var(--u)*1.2);flex-wrap:wrap;justify-content:center;margin-top:calc(var(--u)*2.4)}
+.pchips .chip{font-size:calc(var(--u)*1.8);padding:calc(var(--u)*1) calc(var(--u)*2)}
+.pgift{margin-top:calc(var(--u)*2);background:#fff;color:var(--navy);font-weight:800;font-size:calc(var(--u)*2.1);padding:calc(var(--u)*1.2) calc(var(--u)*2.8);border-radius:99px;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.35)}
+.slide.active .pgift{animation:pop .9s var(--ease) both,wiggle 2.2s ease-in-out 2.8s infinite;animation-delay:1.75s,2.8s}
+@media (max-aspect-ratio:4/5){
+  .cov-dino{width:36%;left:-12%;bottom:-6%}
+  .cov-kid{width:28%;right:-10%;bottom:-6%}
+  .sp h2.display{font-size:calc(var(--u)*6)}
+  .pstage{padding:calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*2)}
+  .burst{width:calc(var(--u)*46);height:calc(var(--u)*46);margin:calc(var(--u)*-23)}
+  .pbig .val{font-size:calc(var(--u)*15)}
+  .pbig .cur{font-size:calc(var(--u)*4.4);margin-top:calc(var(--u)*1.4)}
+  .pmes{font-size:calc(var(--u)*3.6)}
+  .pgift{font-size:calc(var(--u)*1.9);padding:calc(var(--u)*1.2) calc(var(--u)*2)}
+}
+
+.pbig .val{font-size:calc(var(--u)*19)}
+.pbig .cur{font-size:calc(var(--u)*5)}
+.pstage{margin-top:calc(var(--u)*.6);padding:calc(var(--u)*2) calc(var(--u)*6) calc(var(--u)*1.6)}
+.pchips{margin-top:calc(var(--u)*1.8)}
+.pgift{margin-top:calc(var(--u)*1.6)}
+.pmes{font-size:calc(var(--u)*3.4)}
+@media (max-aspect-ratio:4/5){
+  .pstage{padding:calc(var(--u)*2) 0 calc(var(--u)*1.6)}
+  .pbig .val{font-size:calc(var(--u)*13.5)}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -480,6 +535,25 @@ h2.display{font-size:calc(var(--u)*7)}
         <div class="ring r2"></div><div class="ring"></div>
         <div class="tramp"></div>
         <div class="logo-disc"><img src="assets/logo.png" alt="Ujump Park"></div>
+        <img class="cov-dino" src="assets/dino.png" alt="Dino do Ujump pulando">
+        <div class="cov-kid"><svg class="kid" viewBox="0 0 140 230" aria-hidden="true">
+          <g class="kid-body">
+            <g class="arm-l"><path d="M52 78 L30 46" stroke="#f2b98f" stroke-width="10" stroke-linecap="round"/><circle cx="29" cy="44" r="7" fill="#f2b98f"/></g>
+            <g class="arm-r"><path d="M88 78 L110 46" stroke="#f2b98f" stroke-width="10" stroke-linecap="round"/><circle cx="111" cy="44" r="7" fill="#f2b98f"/></g>
+            <g class="leg-l"><path d="M60 128 L54 160" stroke="#f2b98f" stroke-width="11" stroke-linecap="round"/><ellipse cx="52" cy="165" rx="11" ry="6" fill="#c6f432"/></g>
+            <g class="leg-r"><path d="M80 128 L86 160" stroke="#f2b98f" stroke-width="11" stroke-linecap="round"/><ellipse cx="88" cy="165" rx="11" ry="6" fill="#c6f432"/></g>
+            <rect x="50" y="116" width="40" height="20" rx="7" fill="#1a8ae0"/>
+            <rect x="46" y="70" width="48" height="54" rx="16" fill="#ff6a00"/>
+            <text x="70" y="106" text-anchor="middle" font-family="Baloo,sans-serif" font-weight="800" font-size="24" fill="#fff">U</text>
+            <circle cx="70" cy="44" r="25" fill="#f2b98f"/>
+            <path d="M45 42 C45 18 95 14 95 40 C88 30 78 27 70 30 C62 26 52 30 45 42Z" fill="#4a2a12"/>
+            <circle cx="61" cy="46" r="3.4" fill="#0a0420"/><circle cx="79" cy="46" r="3.4" fill="#0a0420"/>
+            <path d="M60 55 Q70 65 80 55" stroke="#0a0420" stroke-width="3" fill="#fff" stroke-linecap="round"/>
+            <circle cx="55" cy="54" r="4" fill="#ff8a8a" opacity=".6"/><circle cx="85" cy="54" r="4" fill="#ff8a8a" opacity=".6"/>
+          </g>
+          <g class="tramp-mat"><ellipse cx="70" cy="206" rx="62" ry="12" fill="#0a0420" stroke="#1a8ae0" stroke-width="6"/></g>
+          <path d="M18 210 L12 228 M122 210 L128 228 M70 218 L70 230" stroke="#1a8ae0" stroke-width="6" stroke-linecap="round"/>
+        </svg></div>
       </div>
     </div>
   </div>
@@ -503,32 +577,8 @@ h2.display{font-size:calc(var(--u)*7)}
   </div></div>
 </section>
 
-<!-- 3 · COMO FUNCIONA -->
-<section class="slide s3" data-title="Como funciona">
-  <div class="bg"><div class="grid"></div>
-    <div class="blob" style="width:38vmax;height:38vmax;background:#22c33a;left:-14vmax;bottom:-16vmax"></div>
-  </div>
-  <div class="shape star" style="width:4vmin;height:4vmin;background:var(--lime);right:6%;top:14%;--t:6s"></div>
-  <div class="content">
-    <div class="split">
-      <div>
-        <span class="kicker a" style="--d:0"><i></i>Como funciona o Clube</span>
-        <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Você escolhe <span class="hl-g">os dias.</span><br>A gente garante a <span class="hl-o">diversão.</span></h2>
-        <div class="week a" id="week" style="--d:.35">
-          <div class="day" data-d="0">SEG<span>✦</span></div><div class="day" data-d="1">TER<span>✦</span></div><div class="day" data-d="2">QUA<span>✦</span></div><div class="day" data-d="3">QUI<span>✦</span></div><div class="day" data-d="4">SEX<span>✦</span></div><div class="day" data-d="5">SÁB<span>✦</span></div><div class="day" data-d="6">DOM<span>✦</span></div>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="step a" style="--d:.3;--an:right"><div class="ic" style="--c:var(--lime)">📅</div><div><h4>Até 3 dias por semana</h4><p>Em qualquer combinação, de segunda a domingo, durante as 4 semanas do mês.</p></div></div>
-        <div class="step a" style="--d:.45;--an:right"><div class="ic" style="--c:var(--orange)">📲</div><div><h4>Agende na Área do Cliente</h4><p>A escolha abre toda segunda-feira e vale até o domingo da mesma semana.</p></div></div>
-        <div class="step a" style="--d:.6;--an:right"><div class="ic" style="--c:#5fb6ff">⚡</div><div><h4>3 sessões por dia</h4><p>Em cada dia agendado, até 3 sessões consecutivas, no horário de funcionamento do parque.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CHECKLIST DE RESERVA -->
-<section class="slide sk" data-title="Reserva na Área do Cliente">
+<!-- 3 · COMO FUNCIONA + RESERVA -->
+<section class="slide sk" data-title="Como funciona e reserva">
   <div class="bg"><div class="grid"></div>
     <div class="blob" style="width:34vmax;height:34vmax;background:#22c33a;right:-12vmax;top:-10vmax;opacity:.4"></div>
   </div>
@@ -536,11 +586,11 @@ h2.display{font-size:calc(var(--u)*7)}
   <div class="content">
     <div class="split">
       <div>
-        <span class="kicker a" style="--d:0"><i></i>Área do Cliente</span>
-        <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Marcou, <span class="hl-g">reservou,</span> <span class="hl-o">pulou!</span></h2>
+        <span class="kicker a" style="--d:0"><i></i>Como funciona · Área do Cliente</span>
+        <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Você escolhe os dias, <span class="hl-g">reserva</span> e <span class="hl-o">pula!</span></h2>
         <div class="cl">
           <div class="cli a" style="--d:.3;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A agenda abre toda segunda-feira<small>e vale até o domingo da mesma semana</small></span></div>
-          <div class="cli a" style="--d:.55;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Escolha até 3 dias por semana<small>em qualquer combinação, de segunda a domingo</small></span></div>
+          <div class="cli a" style="--d:.55;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Escolha até 3 dias por semana<small>em qualquer combinação, de segunda a domingo, nas 4 semanas do mês</small></span></div>
           <div class="cli a" style="--d:.8;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Até 3 sessões em cada dia agendado<small>no horário de funcionamento do parque</small></span></div>
           <div class="cli a" style="--d:1.05;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Confirme e pronto: é só vir pular!</span></div>
         </div>
@@ -556,27 +606,6 @@ h2.display{font-size:calc(var(--u)*7)}
       </div>
     </div>
   </div>
-</section>
-
-<!-- 4 · BENEFÍCIOS -->
-<section class="slide s4" data-title="Benefícios">
-  <div class="bg"><div class="grid"></div>
-    <div class="blob" style="width:30vmax;height:30vmax;background:#f9ac06;right:-8vmax;top:-10vmax;opacity:.7"></div>
-  </div>
-  <div class="shape dot" style="width:2.6vmin;height:2.6vmin;background:#fff;left:5%;top:20%;--t:4s"></div>
-  <div class="shape star" style="width:5vmin;height:5vmin;background:var(--lime);right:5%;bottom:18%;--t:6s;--r:15deg"></div>
-  <div class="content"><div class="col">
-    <div class="head" style="margin-bottom:0">
-      <span class="kicker a" style="--d:0"><i></i>Benefícios do Plano Anual</span>
-      <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Tudo isso <span style="color:var(--navy)">todo mês</span></h2>
-    </div>
-    <div class="bens">
-      <div class="ben a" style="--d:.25;--an:pop;--c:var(--orange)"><span class="tag">Exclusivo do Anual</span><span class="emoji">🎁</span><div class="big" data-count="5">0</div><h4>convites por mês</h4><p>Para levar quem você quiser, conforme as regras do Clube.</p></div>
-      <div class="ben a" style="--d:.4;--an:pop;--c:var(--club)"><span class="emoji" style="--dl:-.5s">📅</span><div class="big" data-count="3">0</div><h4>dias por semana</h4><p>Durante as 4 semanas do mês.</p></div>
-      <div class="ben a" style="--d:.55;--an:pop;--c:var(--blue)"><span class="emoji" style="--dl:-1s">🤸</span><div class="big" data-count="3">0</div><h4>sessões por dia</h4><p>Em cada dia agendado.</p></div>
-      <div class="ben a" style="--d:.7;--an:pop;--c:#7a2bd6"><span class="emoji" style="--dl:-1.5s">🎉</span><div class="big" data-count="12">0</div><h4>meses de diversão</h4><p>Um ano inteiro de Clube Ujump.</p></div>
-    </div>
-  </div></div>
 </section>
 
 <!-- CONVIDADOS -->
@@ -601,28 +630,29 @@ h2.display{font-size:calc(var(--u)*7)}
 </section>
 
 <!-- 5 · PREÇO -->
-<section class="slide s5" data-title="Preço">
+<section class="slide s5 sp" data-title="Preço">
   <div class="bg"><div class="grid"></div>
     <div class="blob" style="width:36vmax;height:36vmax;background:#ff6a00;right:-12vmax;bottom:-16vmax"></div>
-    <div class="blob" style="width:26vmax;height:26vmax;background:#1a8ae0;left:-8vmax;top:-8vmax;animation-delay:-4s"></div>
+    <div class="blob" style="width:30vmax;height:30vmax;background:#22c33a;left:-10vmax;top:-10vmax;animation-delay:-4s;opacity:.4"></div>
   </div>
+  <div class="shape star" style="width:5vmin;height:5vmin;background:var(--amber);left:12%;top:22%;--t:5s"></div>
+  <div class="shape dot" style="width:3vmin;height:3vmin;background:var(--lime);right:14%;top:18%;--t:6s"></div>
+  <div class="shape star" style="width:3.6vmin;height:3.6vmin;background:#5fb6ff;right:18%;bottom:22%;--t:7s;--r:25deg"></div>
+  <div class="shape dot" style="width:2.4vmin;height:2.4vmin;background:#fff;left:18%;bottom:24%;--t:4.5s"></div>
   <div class="content">
-    <div class="split">
-      <div>
-        <span class="kicker a" style="--d:0"><i></i>Investimento</span>
-        <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Menos que <span class="hl-o">R$ 4 por dia</span> de diversão garantida</h2>
-        <p class="lead a" style="--d:.25;margin-top:calc(var(--u)*2)">Cobrança recorrente e automática no cartão de crédito. Sem boleto, sem fila, sem esquecer: o Clube simplesmente continua.</p>
+    <div class="pwrap">
+      <span class="kicker a" style="--d:0"><i></i>Clube Ujump · Plano Anual</span>
+      <h2 class="display a" style="--d:.1">Tudo isso por apenas</h2>
+      <div class="pstage a" style="--d:.25;--an:pop">
+        <div class="burst"></div>
+        <div class="pbig"><span class="cur">R$</span><span class="val" data-count="109.99" data-dec="2">0</span></div>
+        <div class="pmes">por mês</div>
       </div>
-      <div class="pricebox a" style="--d:.3;--an:pop">
-        <div class="seal"><span>12<small>meses</small></span></div>
-        <div class="plan">Clube Ujump · Plano Anual</div>
-        <div class="price"><span class="cur">R$</span><span class="val" data-count="109.99" data-dec="2">0</span><span class="per">/mês</span></div>
-        <div class="chips">
-          <span class="chip">💳 Recorrente no cartão de crédito</span>
-          <span class="chip g">📆 Compromisso de 12 meses</span>
-          <span class="chip o">🎁 + 5 convites por mês</span>
-        </div>
+      <div class="pchips">
+        <span class="chip a" style="--d:1.2;--an:pop">💳 No cartão de crédito</span>
+        <span class="chip g a" style="--d:1.35;--an:pop">📆 12 meses de Clube</span>
       </div>
+      <div class="pgift a" style="--d:1.6;--an:pop">🎁 Assinando em dezembro, o 1º mês é grátis!</div>
     </div>
   </div>
 </section>
@@ -649,42 +679,6 @@ h2.display{font-size:calc(var(--u)*7)}
       <div class="only a" style="--d:2.6">⏰ Oferta válida só para assinaturas feitas em dezembro</div>
     </div>
   </div>
-</section>
-
-<!-- 7 · COMPARATIVO -->
-<section class="slide s7" data-title="Comparativo">
-  <div class="bg"><div class="grid"></div>
-    <div class="blob" style="width:30vmax;height:30vmax;background:#22c33a;right:-10vmax;top:20%;opacity:.35"></div>
-  </div>
-  <div class="content"><div class="col">
-    <div class="head" style="margin-bottom:0">
-      <span class="kicker a" style="--d:0"><i></i>Faça as contas</span>
-      <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.4)">Mensal × Anual: <span class="hl-g">a conta é clara</span></h2>
-    </div>
-    <div class="cmp">
-      <div class="pl m a" style="--d:.25;--an:left">
-        <div class="nm">Plano Mensal</div>
-        <div class="pv">R$ <span data-count="139.99" data-dec="2">0</span><small> /mês</small></div>
-        <ul><li><span class="k">Preço por mês</span><span class="v">R$ 139,99</span></li><li><span class="k">Convites por mês</span><span class="v">—</span></li></ul>
-        <hr><div class="tot"><span>12 meses</span><b>R$ 1.679,88</b></div>
-        <div class="foot" style="margin-top:calc(var(--u)*1)">12 × R$ 139,99</div>
-      </div>
-      <div class="pl y a" style="--d:.4;--an:pop">
-        <span class="ribbon">⭐ Melhor escolha</span>
-        <div class="nm" style="color:var(--club)">Plano Anual</div>
-        <div class="pv" style="color:var(--orange)">R$ <span data-count="109.99" data-dec="2">0</span><small> /mês</small></div>
-        <ul><li><span class="k">Preço por mês</span><span class="v">R$ 109,99</span></li><li><span class="k">Convites por mês</span><span class="v">5 🎁</span></li><li><span class="k">12 meses (preço cheio)</span><span class="v">R$ 1.319,88</span></li></ul>
-        <hr><div class="tot"><span>Assinando em dezembro</span><b style="color:var(--club)">R$ 1.209,89</b></div>
-        <div class="foot" style="margin-top:calc(var(--u)*1);color:#5b5680">Dezembro R$ 0 + 11 × R$ 109,99 = 12 meses de Clube</div>
-      </div>
-      <div class="save a" style="--d:.55;--an:right">
-        <div class="row"><span class="lbl">Economia do Anual</span><span class="amt">R$ <span data-count="360" data-dec="2">0</span></span><span class="math">R$ 30 × 12 meses</span></div>
-        <div class="row"><span class="lbl">+ Dezembro grátis</span><span class="amt">R$ <span data-count="109.99" data-dec="2">0</span></span><span class="math">1ª mensalidade por R$ 0</span></div>
-        <div class="row"><span class="lbl">Economia total no ano</span><span class="amt xl">R$ <span data-count="469.99" data-dec="2">0</span></span><span class="math">R$ 1.679,88 − R$ 1.209,89</span></div>
-      </div>
-    </div>
-    <p class="foot a" style="--d:.8">Comparação em 12 meses entre o Plano Mensal (R$ 139,99/mês) e o Plano Anual (R$ 109,99/mês, compromisso de 12 meses). Valores de tabela do Clube Ujump.</p>
-  </div></div>
 </section>
 
 <!-- 8 · PASSO A PASSO -->
@@ -824,7 +818,7 @@ const CTA_URL = "https://ingressosujump.com.br/a/A5E4CB1";
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
     else if(e.key==='Home') go(0); else if(e.key==='End') go(slides.length-1);
     else if(e.key==='f'||e.key==='F') toggleFS();
-    else if(/^[0-9]$/.test(e.key)) go(e.key==='0'?9:+e.key-1);
+    else if(/^[1-9]$/.test(e.key)) go(+e.key-1);
     hideHint();
   });
   // clique: metade direita avança, esquerda volta
