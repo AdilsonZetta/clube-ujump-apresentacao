@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0420">
+<title>Clube Ujump – Plano Anual | Ujump Park Uberaba</title>
+<meta name="description" content="Clube Ujump – Plano Anual: R$ 109,99 por mês. Assinando em dezembro, dezembro é grátis!">
+<meta property="og:title" content="Clube Ujump – Plano Anual">
+<meta property="og:description" content="12 meses de pulos por R$ 109,99/mês. Assine em dezembro e ganhe dezembro grátis!">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face{font-family:"Baloo";src:url(fonts/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --navy:#0a0420;--navy2:#1a1240;--ink:#241f45;
+  --orange:#ff6a00;--orange2:#ff8a1f;--amber:#f9ac06;
+  --green:#22c33a;--club:#167f15;--lime:#c6f432;--olive:#a2bd2b;
+  --blue:#1a8ae0;--sky:#567dd7;--white:#fff;--soft:#f5f4f5;
+  --u:min(.92vw,1.62vh);
+  --ease:cubic-bezier(.2,.9,.25,1.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--navy);color:#fff;font-family:"Jakarta",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.display{font-family:"Baloo","Jakarta",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.01em}
+
+/* ---------- palco ---------- */
+#deck{position:fixed;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*7);
+  opacity:0;visibility:hidden;transform:scale(1.08) translateX(6%);transition:opacity .7s ease,transform .9s var(--ease),visibility 0s .9s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .9s var(--ease),visibility 0s}
+.slide.before{transform:scale(.9) translateX(-8%)}
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.content{position:relative;z-index:2;width:100%;max-width:calc(var(--u)*170);height:100%;display:flex;align-items:center}
+
+/* fundo: blobs + grade */
+.blob{position:absolute;border-radius:50%;filter:blur(calc(var(--u)*6));opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.grid{position:absolute;inset:-2px;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:calc(var(--u)*6) calc(var(--u)*6);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+@keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
+
+/* entradas animadas */
+.a{opacity:0}
+.slide.active .a{animation:var(--an,up) .9s var(--ease) both;animation-delay:calc(var(--d,0)*1s + .15s)}
+@keyframes up{from{opacity:0;transform:translateY(calc(var(--u)*6)) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}70%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(calc(var(--u)*-10))}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(calc(var(--u)*10))}to{opacity:1;transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-120%)}60%{opacity:1;transform:translateY(8%)}80%{transform:translateY(-3%)}100%{opacity:1;transform:none}}
+@keyframes bounce{0%,100%{transform:translateY(0) scaleY(1)}45%{transform:translateY(calc(var(--u)*-4)) scaleY(1.03)}55%{transform:translateY(calc(var(--u)*-4.2))}92%{transform:translateY(0) scaleY(.94) scaleX(1.04)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(calc(var(--u)*-2.2)) rotate(calc(var(--r,0deg) + 6deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,106,0,.6)}50%{box-shadow:0 0 0 calc(var(--u)*2) rgba(255,106,0,0)}}
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* tipografia */
+.kicker{display:inline-flex;align-items:center;gap:calc(var(--u)*1);font-weight:800;text-transform:uppercase;letter-spacing:.18em;font-size:calc(var(--u)*1.35);color:var(--lime);padding:calc(var(--u)*.8) calc(var(--u)*1.6);border:2px solid rgba(198,244,50,.35);border-radius:99px;background:rgba(198,244,50,.08)}
+.kicker i{width:calc(var(--u)*.9);height:calc(var(--u)*.9);border-radius:50%;background:var(--lime);display:inline-block;animation:pulse 2s infinite}
+h1.display{font-size:calc(var(--u)*10.5)}
+h2.display{font-size:calc(var(--u)*7)}
+.lead{font-size:calc(var(--u)*2.1);line-height:1.45;color:rgba(255,255,255,.82);font-weight:500}
+.hl-o{color:var(--orange)}.hl-g{color:var(--lime)}.hl-b{color:#5fb6ff}
+.grad{background:linear-gradient(90deg,var(--orange),var(--amber),var(--lime),var(--orange));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.stroke{-webkit-text-stroke:calc(var(--u)*.22) #fff;color:transparent}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:calc(var(--u)*1.2);font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.8);color:#fff;text-decoration:none;padding:calc(var(--u)*1.4) calc(var(--u)*3.4);border-radius:99px;background:linear-gradient(180deg,var(--orange2),var(--orange));box-shadow:0 calc(var(--u)*.7) 0 #b84a00,0 calc(var(--u)*2) calc(var(--u)*4) rgba(255,106,0,.45);animation:pulse 2.2s infinite;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active{transform:translateY(4px);box-shadow:0 calc(var(--u)*.2) 0 #b84a00}
+
+/* ---------- 1 capa ---------- */
+.s1 .bg{background:radial-gradient(circle at 75% 40%,#2a1a6a 0,var(--navy) 60%)}
+.cover{display:grid;grid-template-columns:1.15fr 1fr;gap:calc(var(--u)*4);align-items:center;width:100%}
+.cover h1{margin:calc(var(--u)*2.2) 0 calc(var(--u)*1.6)}
+.cover h1 .small{display:block;font-size:.42em;color:#fff;letter-spacing:.02em;margin-bottom:.15em}
+.badge-dez{display:inline-flex;align-items:center;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*3);padding:calc(var(--u)*1.2) calc(var(--u)*2.2) calc(var(--u)*1.2) calc(var(--u)*1.2);border-radius:99px;background:#fff;color:var(--navy);font-weight:800;font-size:calc(var(--u)*1.9);box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(0,0,0,.35)}
+.badge-dez b{display:grid;place-items:center;width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;background:var(--orange);color:#fff;font-family:"Baloo";font-size:calc(var(--u)*2.6);animation:wiggle 1.6s ease-in-out infinite}
+.logo-stage{position:relative;aspect-ratio:1;width:100%;max-width:calc(var(--u)*62);justify-self:center}
+.ring{position:absolute;inset:6%;border-radius:50%;border:calc(var(--u)*1.1) dashed rgba(198,244,50,.45);animation:spin 40s linear infinite}
+.ring.r2{inset:-2%;border:calc(var(--u)*.4) solid rgba(255,106,0,.35);border-style:dotted;animation-duration:60s;animation-direction:reverse}
+.logo-disc{position:absolute;inset:14%;border-radius:50%;background:#fff;box-shadow:0 0 0 calc(var(--u)*1.2) rgba(255,255,255,.12),0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.5);display:grid;place-items:center;animation:bounce 2.4s cubic-bezier(.45,0,.55,1) infinite}
+.logo-disc img{width:92%;height:auto}
+.tramp{position:absolute;left:18%;right:18%;bottom:2%;height:6%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);animation:shadow 2.4s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.7);opacity:.45}}
+
+/* formas flutuantes */
+.shape{position:absolute;z-index:1;animation:float var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s);pointer-events:none}
+.dot{border-radius:50%}
+.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.sq{border-radius:22%}
+
+/* ---------- 2 parque ---------- */
+.s2 .bg{background:linear-gradient(160deg,#120a35,var(--navy) 55%,#04121f)}
+.col{display:flex;flex-direction:column;width:100%}
+.head{margin-bottom:calc(var(--u)*3.2)}
+.head .lead{margin-top:calc(var(--u)*1.2);max-width:calc(var(--u)*100)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2.4)}
+.pcard{position:relative;border-radius:calc(var(--u)*2.6);overflow:hidden;aspect-ratio:4/4.3;box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) rgba(0,0,0,.5);transform-origin:bottom center}
+.pcard img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 6s ease}
+.slide.active .pcard img{transform:scale(1)}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,4,32,.95))}
+.pcard .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:calc(var(--u)*2.2)}
+.pcard .num{position:absolute;z-index:2;top:calc(var(--u)*1.6);left:calc(var(--u)*1.6);font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*1.8);background:var(--c);color:var(--navy);border-radius:99px;padding:calc(var(--u)*.3) calc(var(--u)*1.4)}
+.pcard h3{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*3.4);line-height:1;color:var(--c)}
+.pcard p{font-size:calc(var(--u)*1.55);color:rgba(255,255,255,.85);margin-top:calc(var(--u)*.6);line-height:1.35}
+
+/* ---------- 3 como funciona ---------- */
+.s3 .bg{background:radial-gradient(circle at 15% 80%,#0f3d1a 0,var(--navy) 55%)}
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:calc(var(--u)*5);align-items:center;width:100%}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:calc(var(--u)*1.1);margin-top:calc(var(--u)*3)}
+.day{aspect-ratio:1/1.25;border-radius:calc(var(--u)*1.6);background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--u)*1.6);color:rgba(255,255,255,.6);transition:all .5s var(--ease)}
+.day span{font-family:"Baloo";font-size:calc(var(--u)*3.2);line-height:1;margin-top:calc(var(--u)*.4)}
+.day.on{background:var(--lime);border-color:var(--lime);color:var(--navy);transform:translateY(calc(var(--u)*-1.2)) rotate(-3deg);box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*3) rgba(198,244,50,.35)}
+.steps{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+.step{display:flex;gap:calc(var(--u)*2);align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*2.4);backdrop-filter:blur(6px)}
+.step .ic{flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:calc(var(--u)*1.8);display:grid;place-items:center;font-size:calc(var(--u)*3);background:var(--c,var(--orange))}
+.step h4{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.7);line-height:1.05}
+.step p{font-size:calc(var(--u)*1.6);color:rgba(255,255,255,.78);margin-top:calc(var(--u)*.4);line-height:1.4}
+
+/* ---------- 4 benefícios ---------- */
+.s4 .bg{background:linear-gradient(135deg,var(--orange) 0,#ff4d00 45%,#e23d00 100%)}
+.s4 .grid{opacity:.6}
+.s4 .kicker{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+.s4 .kicker i{background:#fff}
+.bens{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2.2);margin-top:calc(var(--u)*3.4)}
+.ben{background:#fff;color:var(--navy);border-radius:calc(var(--u)*3);padding:calc(var(--u)*3) calc(var(--u)*2.2) calc(var(--u)*2.6);text-align:center;box-shadow:0 calc(var(--u)*1.2) 0 rgba(0,0,0,.18),0 calc(var(--u)*3) calc(var(--u)*6) rgba(80,20,0,.35);position:relative}
+.ben .emoji{font-size:calc(var(--u)*4.4);display:inline-block;animation:float 3s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.ben .big{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*11);line-height:.9;color:var(--c);margin-top:calc(var(--u)*1)}
+.ben h4{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.6);line-height:1.05;margin-top:calc(var(--u)*.6)}
+.ben p{font-size:calc(var(--u)*1.45);color:#4a4566;margin-top:calc(var(--u)*.8);line-height:1.35}
+.ben .tag{position:absolute;top:calc(var(--u)*-1.6);left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--navy);color:var(--lime);font-weight:800;font-size:calc(var(--u)*1.2);letter-spacing:.12em;text-transform:uppercase;padding:calc(var(--u)*.6) calc(var(--u)*1.4);border-radius:99px;white-space:nowrap}
+
+/* ---------- 5 preço ---------- */
+.s5 .bg{background:radial-gradient(circle at 70% 50%,#2b1b77 0,var(--navy) 60%)}
+.pricebox{position:relative;justify-self:center;width:100%;max-width:calc(var(--u)*66);background:linear-gradient(160deg,#fff,#f1efff);color:var(--navy);border-radius:calc(var(--u)*4);padding:calc(var(--u)*4.5) calc(var(--u)*4) calc(var(--u)*4);box-shadow:0 calc(var(--u)*4) calc(var(--u)*10) rgba(0,0,0,.55);text-align:center}
+.pricebox .plan{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:calc(var(--u)*1.5);color:var(--club)}
+.price{display:flex;align-items:flex-start;justify-content:center;font-family:"Baloo";font-weight:800;color:var(--navy);margin-top:calc(var(--u)*1.4);line-height:.8}
+.price .cur{font-size:calc(var(--u)*4.4);margin-top:calc(var(--u)*1.6);margin-right:calc(var(--u)*.6);color:var(--orange)}
+.price .val{font-size:calc(var(--u)*15);letter-spacing:-.03em}
+.price .per{font-size:calc(var(--u)*2.4);align-self:flex-end;margin-left:calc(var(--u)*.6);margin-bottom:calc(var(--u)*1.6);color:#5b5680}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1);justify-content:center;margin-top:calc(var(--u)*2.6)}
+.chip{display:inline-flex;align-items:center;gap:calc(var(--u)*.7);background:var(--navy);color:#fff;font-weight:700;font-size:calc(var(--u)*1.5);padding:calc(var(--u)*.9) calc(var(--u)*1.6);border-radius:99px}
+.chip.g{background:var(--club)}.chip.o{background:var(--orange)}
+.seal{position:absolute;top:calc(var(--u)*-4);right:calc(var(--u)*-4);width:calc(var(--u)*14);height:calc(var(--u)*14);border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;text-align:center;font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2);line-height:.95;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.35);animation:wiggle 2.4s ease-in-out infinite}
+.seal small{display:block;font-size:.6em}
+
+/* ---------- 6 bônus ---------- */
+.s6 .bg{background:radial-gradient(circle at 50% 30%,#ff7a1a 0,#ff5a00 35%,#c43a00 75%,#7a1f00 100%)}
+.bonus{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.bonus .kicker{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.14)}
+.bonus .kicker i{background:#fff}
+.bonus h1{font-size:calc(var(--u)*12.5);margin-top:calc(var(--u)*1.6);text-shadow:0 calc(var(--u)*.8) 0 rgba(0,0,0,.18)}
+.bonus h1 .free{display:inline-block;background:#fff;color:var(--orange);padding:0 .22em;border-radius:.18em;transform:rotate(-3deg);box-shadow:0 calc(var(--u)*1) 0 rgba(0,0,0,.2)}
+.bonus .lead{color:#fff;margin-top:calc(var(--u)*1.8);max-width:calc(var(--u)*100);font-size:calc(var(--u)*2.2)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:calc(var(--u)*.9);width:100%;max-width:calc(var(--u)*150);margin-top:calc(var(--u)*3.4)}
+.mo{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.3);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*.4);font-weight:800;font-size:calc(var(--u)*1.45);color:#fff;opacity:0;transform:translateY(calc(var(--u)*3)) scale(.8)}
+.mo b{display:block;font-family:"Baloo";font-size:calc(var(--u)*2.3);letter-spacing:.02em}
+.mo.first{background:#fff;color:var(--orange);border-color:#fff;box-shadow:0 0 0 calc(var(--u)*.6) rgba(255,255,255,.35)}
+.slide.active .mo{animation:moIn .6s var(--ease) both;animation-delay:calc(1.1s + var(--i)*.09s)}
+.slide.active .mo.first{animation:moIn .6s var(--ease) both,bounce 1.6s 2.6s ease-in-out infinite;animation-delay:1s,2.6s}
+@keyframes moIn{to{opacity:1;transform:none}}
+.sumrow{display:flex;gap:calc(var(--u)*2);margin-top:calc(var(--u)*3);flex-wrap:wrap;justify-content:center}
+.sum{background:var(--navy);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*2.6);display:flex;align-items:center;gap:calc(var(--u)*1.4);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.3)}
+.sum .n{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*5);line-height:1;color:var(--lime)}
+.sum .n.o{color:var(--orange2)}
+.sum .t{text-align:left;font-weight:700;font-size:calc(var(--u)*1.6);line-height:1.2}
+.only{margin-top:calc(var(--u)*2.6);font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.8);color:#fff;display:inline-flex;align-items:center;gap:calc(var(--u)*1);animation:wiggle 2s ease-in-out infinite}
+#confetti{position:fixed;inset:0;z-index:50;pointer-events:none}
+
+/* ---------- 7 comparativo ---------- */
+.s7 .bg{background:linear-gradient(180deg,#0e0830,var(--navy))}
+.cmp{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:calc(var(--u)*2.4);align-items:stretch;margin-top:calc(var(--u)*2.6)}
+.pl{border-radius:calc(var(--u)*3);padding:calc(var(--u)*2.8) calc(var(--u)*2.6);display:flex;flex-direction:column;position:relative}
+.pl.m{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14)}
+.pl.y{background:#fff;color:var(--navy);box-shadow:0 0 0 calc(var(--u)*.6) var(--lime),0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.55);transform:translateY(calc(var(--u)*-1.5))}
+.pl .nm{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:calc(var(--u)*1.4);opacity:.8}
+.pl .pv{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*6.4);line-height:1;margin-top:calc(var(--u)*1)}
+.pl .pv small{font-size:.36em;font-weight:700;opacity:.7}
+.pl ul{list-style:none;margin-top:calc(var(--u)*1.8);display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.pl li{font-size:calc(var(--u)*1.6);line-height:1.3;display:flex;gap:calc(var(--u)*.8);align-items:baseline}
+.pl li .k{flex:1}.pl li .v{font-weight:800;white-space:nowrap}
+.pl hr{border:0;border-top:2px dashed currentColor;opacity:.2;margin:calc(var(--u)*1.4) 0}
+.pl .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:calc(var(--u)*1.8)}
+.pl .tot b{font-family:"Baloo";font-size:calc(var(--u)*3.2)}
+.pl .ribbon{position:absolute;top:calc(var(--u)*-1.8);left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-weight:800;font-size:calc(var(--u)*1.3);letter-spacing:.1em;text-transform:uppercase;padding:calc(var(--u)*.7) calc(var(--u)*1.6);border-radius:99px;white-space:nowrap;animation:wiggle 2.2s ease-in-out infinite}
+.save{border-radius:calc(var(--u)*3);padding:calc(var(--u)*2.8) calc(var(--u)*2.6);background:linear-gradient(160deg,var(--club),#0b4d0b);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6);border:2px solid rgba(198,244,50,.4)}
+.save .row{display:flex;flex-direction:column}
+.save .lbl{font-size:calc(var(--u)*1.5);font-weight:700;color:rgba(255,255,255,.85);line-height:1.3}
+.save .amt{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*5.6);line-height:1;color:var(--lime)}
+.save .amt.xl{font-size:calc(var(--u)*7.4);color:#fff;text-shadow:0 0 calc(var(--u)*3) rgba(198,244,50,.6)}
+.save .math{font-size:calc(var(--u)*1.35);color:rgba(255,255,255,.75);font-weight:600}
+.foot{margin-top:calc(var(--u)*2.4);font-size:calc(var(--u)*1.35);color:rgba(255,255,255,.6);line-height:1.4}
+
+/* ---------- 8 passo a passo ---------- */
+.s8 .bg{background:radial-gradient(circle at 85% 20%,#0b3a66 0,var(--navy) 55%)}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2.2);margin-top:calc(var(--u)*3.2);position:relative}
+.howto::before{content:"";position:absolute;left:8%;right:8%;top:calc(var(--u)*4.5);height:calc(var(--u)*.6);border-radius:9px;background:repeating-linear-gradient(90deg,var(--lime) 0 calc(var(--u)*2),transparent calc(var(--u)*2) calc(var(--u)*3.4));opacity:.5}
+.hs{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hs .n{width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;display:grid;place-items:center;font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*4.6);color:var(--navy);background:var(--c);box-shadow:0 0 0 calc(var(--u)*1) var(--navy),0 calc(var(--u)*1.2) calc(var(--u)*3) rgba(0,0,0,.4)}
+.slide.active .hs .n{animation:bounce 2.2s ease-in-out infinite;animation-delay:calc(var(--d)*1s + 1s)}
+.hs h4{font-family:"Baloo";font-weight:800;font-size:calc(var(--u)*2.7);line-height:1.05;margin-top:calc(var(--u)*2)}
+.hs p{font-size:calc(var(--u)*1.55);color:rgba(255,255,255,.78);margin-top:calc(var(--u)*.7);line-height:1.4}
+.good{display:flex;gap:calc(var(--u)*1.4);flex-wrap:wrap;margin-top:calc(var(--u)*3.6);align-items:center}
+.good .t{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-size:calc(var(--u)*1.3)}
+.good .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+
+/* ---------- 9 CTA ---------- */
+.s9 .bg{background:radial-gradient(circle at 30% 50%,#2a1a6a 0,var(--navy) 60%)}
+.cta{display:grid;grid-template-columns:1.2fr .8fr;gap:calc(var(--u)*5);align-items:center;width:100%}
+.cta h1{font-size:calc(var(--u)*11.5);margin:calc(var(--u)*1.8) 0 calc(var(--u)*1.4)}
+.cta .btn{margin-top:calc(var(--u)*3)}
+.cta .url{display:block;margin-top:calc(var(--u)*2.2);font-size:calc(var(--u)*1.5);color:rgba(255,255,255,.65);word-break:break-all;font-weight:600}
+.cta .url a{color:#fff}
+.qrwrap{justify-self:center;position:relative;width:100%;max-width:calc(var(--u)*46)}
+.qr{background:#fff;border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*2.6);box-shadow:0 0 0 calc(var(--u)*1) var(--orange),0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.6);transform:rotate(-2deg);text-align:center}
+.qr img{width:100%;display:block;image-rendering:pixelated}
+.qr .lbl{font-family:"Baloo";font-weight:800;color:var(--navy);font-size:calc(var(--u)*2.6);margin-top:calc(var(--u)*1.2);line-height:1}
+.qr .lbl small{display:block;font-family:"Jakarta";font-weight:700;font-size:calc(var(--u)*1.3);color:#6a6588;margin-top:calc(var(--u)*.6)}
+.dino{position:absolute;width:calc(var(--u)*17);bottom:calc(var(--u)*-6);left:calc(var(--u)*-11);animation:bounce 1.4s ease-in-out infinite;filter:drop-shadow(0 calc(var(--u)*1.2) calc(var(--u)*1.2) rgba(0,0,0,.4))}
+
+/* ---------- UI ---------- */
+.ui{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*1.6) calc(var(--u)*3);pointer-events:none}
+.brand{display:flex;align-items:center;gap:calc(var(--u)*1);font-weight:800;font-size:calc(var(--u)*1.3);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.brand img{height:calc(var(--u)*3.6);width:auto;background:#fff;border-radius:50%;padding:2px}
+.dots{display:flex;gap:calc(var(--u)*.8);pointer-events:auto}
+.dots button{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);min-width:9px;min-height:9px;border-radius:99px;border:0;background:rgba(255,255,255,.3);cursor:pointer;transition:all .4s var(--ease);padding:0}
+.dots button.on{width:calc(var(--u)*4);min-width:28px;background:var(--orange)}
+.ctrls{display:flex;gap:calc(var(--u)*.8);pointer-events:auto}
+.ctrls button{width:calc(var(--u)*4.6);height:calc(var(--u)*4.6);min-width:38px;min-height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(10,4,32,.55);color:#fff;font-size:calc(var(--u)*1.8);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);transition:all .2s}
+.ctrls button:hover{background:var(--orange);border-color:var(--orange)}
+.ctrls svg{width:50%;height:50%}
+#progress{position:fixed;top:0;left:0;height:calc(var(--u)*.6);min-height:4px;z-index:61;background:linear-gradient(90deg,var(--lime),var(--orange));transition:width .8s var(--ease);box-shadow:0 0 12px rgba(255,106,0,.7)}
+.hint{position:fixed;z-index:62;bottom:calc(var(--u)*9);left:50%;transform:translateX(-50%);background:rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:calc(var(--u)*.9) calc(var(--u)*2);border-radius:99px;font-size:calc(var(--u)*1.4);font-weight:700;transition:opacity .6s;white-space:nowrap}
+.hint.hide{opacity:0;pointer-events:none}
+
+/* ---------- retrato (celular Android) ---------- */
+@media (max-aspect-ratio:4/5){
+  :root{--u:min(2.05vw,.93vh)}
+  .slide{padding:calc(var(--u)*7) calc(var(--u)*4.5) calc(var(--u)*12);align-items:center}
+  .content{height:auto}
+  .cover,.split,.cta{grid-template-columns:1fr;gap:calc(var(--u)*3);text-align:center}
+  .cover{display:flex;flex-direction:column-reverse}
+  .logo-stage{max-width:calc(var(--u)*44)}
+  h1.display{font-size:calc(var(--u)*11)}
+  .cards3{grid-template-columns:1fr;gap:calc(var(--u)*1.6)}
+  .pcard{aspect-ratio:auto;height:calc(var(--u)*19)}
+  .pcard .cap{padding:calc(var(--u)*1.8)}
+  .bens{grid-template-columns:1fr 1fr;gap:calc(var(--u)*3) calc(var(--u)*2)}
+  .ben .big{font-size:calc(var(--u)*10)}
+  .months{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*1)}
+  .bonus h1{font-size:calc(var(--u)*11.5)}
+  .cmp{grid-template-columns:1fr;gap:calc(var(--u)*2.6)}
+  .pl.y{transform:none;order:-1}
+  .pl,.save{padding:calc(var(--u)*2.4) calc(var(--u)*3)}
+  .pl .pv{font-size:calc(var(--u)*5.4)}
+  .save{flex-direction:row;flex-wrap:wrap;justify-content:space-around;gap:calc(var(--u)*2)}
+  .save .math{display:none}
+  .save .amt{font-size:calc(var(--u)*4.8)}.save .amt.xl{font-size:calc(var(--u)*5.6)}
+  .howto{grid-template-columns:1fr 1fr;gap:calc(var(--u)*3.4) calc(var(--u)*2)}
+  .howto::before{display:none}
+  .week{gap:calc(var(--u)*.8)}
+  .cta .btn{font-size:calc(var(--u)*3.4)}
+  .qrwrap{max-width:calc(var(--u)*40)}
+  .dino{width:calc(var(--u)*14);left:calc(var(--u)*-6);bottom:calc(var(--u)*-4)}
+  .head{text-align:center}
+  .head .lead{margin-left:auto;margin-right:auto}
+  .good{justify-content:center}
+  .brand span{display:none}
+  .ui{padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*3 + env(safe-area-inset-bottom))}
+  .s1 .lead,.s3 .lead,.s9 .lead{margin-left:auto;margin-right:auto}
+  .week{max-width:100%}
+  .seal{width:calc(var(--u)*12);height:calc(var(--u)*12);top:calc(var(--u)*-3);right:calc(var(--u)*-1.5);font-size:calc(var(--u)*1.8)}
+}
+
+/* ---------- ajustes de encaixe ---------- */
+.split,.cover,.cta{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.cta{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.pcard{aspect-ratio:4/3.4}
+.ben{padding:calc(var(--u)*2.6) calc(var(--u)*2) calc(var(--u)*2.2)}
+.ben .big{font-size:calc(var(--u)*9)}
+.s5 h2.display{font-size:calc(var(--u)*6)}
+.bonus h1{font-size:calc(var(--u)*10.5);margin-top:calc(var(--u)*1.2)}
+.bonus .lead{margin-top:calc(var(--u)*1.2)}
+.months{margin-top:calc(var(--u)*2.4)}
+.sumrow{margin-top:calc(var(--u)*2.2)}
+.sum{padding:calc(var(--u)*1) calc(var(--u)*2.2)}.sum .n{font-size:calc(var(--u)*4.2)}
+.only{margin-top:calc(var(--u)*1.8);font-size:calc(var(--u)*2.4)}
+.s7 h2.display{font-size:calc(var(--u)*5.6)}
+.cmp{margin-top:calc(var(--u)*3.2);gap:calc(var(--u)*2)}
+.pl{padding:calc(var(--u)*2.4) calc(var(--u)*2.4)}
+.pl .pv{font-size:calc(var(--u)*5);white-space:nowrap}
+.pl ul{margin-top:calc(var(--u)*1.2);gap:calc(var(--u)*.7)}
+.pl li{font-size:calc(var(--u)*1.45)}
+.pl .tot{font-size:calc(var(--u)*1.55);gap:calc(var(--u)*1)}
+.pl .tot b{font-size:calc(var(--u)*2.8);white-space:nowrap}
+.save{padding:calc(var(--u)*2.2) calc(var(--u)*2.4);gap:calc(var(--u)*1.1)}
+.save .amt{font-size:calc(var(--u)*4.2);white-space:nowrap}.save .amt.xl{font-size:calc(var(--u)*5.8)}
+.s7 .foot{margin-top:calc(var(--u)*1.6)}
+.good{margin-top:calc(var(--u)*2.6)}
+.howto{margin-top:calc(var(--u)*2.6)}
+.cta h1{font-size:calc(var(--u)*10)}
+@media (max-aspect-ratio:4/5){
+  .split,.cover,.cta{grid-template-columns:minmax(0,1fr)}
+  .s3 h2.display{font-size:calc(var(--u)*5.8)}
+  .week{margin-top:calc(var(--u)*2)}
+  .steps{gap:calc(var(--u)*1.2)}
+  .step{padding:calc(var(--u)*1.4) calc(var(--u)*1.8);text-align:left}
+  .step .ic{width:calc(var(--u)*5);height:calc(var(--u)*5);font-size:calc(var(--u)*2.4)}
+  .step h4{font-size:calc(var(--u)*2.4)}.step p{font-size:calc(var(--u)*1.5)}
+  .s5 h2.display{font-size:calc(var(--u)*6.4)}
+  .price .val{font-size:calc(var(--u)*12)}
+  .pricebox{padding:calc(var(--u)*4) calc(var(--u)*2.4) calc(var(--u)*3)}
+  .bonus h1{font-size:calc(var(--u)*9.6)}
+  .bonus .lead{font-size:calc(var(--u)*2.1)}
+  .sumrow{gap:calc(var(--u)*1.4)}
+  .sum{padding:calc(var(--u)*1) calc(var(--u)*1.6)}
+  .only{font-size:calc(var(--u)*2.2);animation:none}
+  .s7 h2.display{font-size:calc(var(--u)*5.6)}
+  .cmp{margin-top:calc(var(--u)*3.4);gap:calc(var(--u)*2)}
+  .pl ul,.pl .foot,.pl hr{display:none}
+  .pl.m .tot,.pl.y .tot{margin-top:calc(var(--u)*1.2)}
+  .pl{padding:calc(var(--u)*2.2) calc(var(--u)*2.6)}
+  .pl .pv{font-size:calc(var(--u)*5)}
+  .save{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.4) calc(var(--u)*2);padding:calc(var(--u)*2.2) calc(var(--u)*2.6)}
+  .save .row:last-child{grid-column:1/-1;border-top:2px dashed rgba(255,255,255,.25);padding-top:calc(var(--u)*1.2)}
+  .save .amt{font-size:calc(var(--u)*3.8)}.save .amt.xl{font-size:calc(var(--u)*5.6)}
+  .s7 .foot{font-size:calc(var(--u)*1.3)}
+  .qrwrap{max-width:calc(var(--u)*34)}
+  .cta h1{font-size:calc(var(--u)*10.5)}
+  .hint{bottom:calc(var(--u)*12)}
+}
+
+.slide{padding:calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*9)}
+.ui{padding:calc(var(--u)*1.2) calc(var(--u)*3)}
+.cover h1{font-size:calc(var(--u)*9.6);margin:calc(var(--u)*1.8) 0 calc(var(--u)*1.2)}
+.badge-dez{margin-top:calc(var(--u)*2.2)}
+.bonus h1{font-size:calc(var(--u)*9.6)}
+.bonus .lead{font-size:calc(var(--u)*2)}
+.s7 h2.display{font-size:calc(var(--u)*5.2)}
+.s7 .foot{margin-top:calc(var(--u)*1.2)}
+.good{margin-top:calc(var(--u)*2)}
+.hs h4{margin-top:calc(var(--u)*1.6)}
+@media (max-aspect-ratio:4/5){
+  .slide{padding:calc(var(--u)*6) calc(var(--u)*4.5) calc(var(--u)*12)}
+  .logo-stage{max-width:calc(var(--u)*38)}
+  .cover h1{font-size:calc(var(--u)*10)}
+  .hs p{font-size:calc(var(--u)*1.4)}
+  .s8 h2.display{font-size:calc(var(--u)*6)}
+  .qrwrap{max-width:calc(var(--u)*30)}
+  .bonus h1{font-size:calc(var(--u)*9.6)}
+  .ui{padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*3 + env(safe-area-inset-bottom))}
+}
+
+.hint{top:calc(var(--u)*2.2);bottom:auto;left:auto;right:calc(var(--u)*3);transform:none}
+.price .val{font-size:calc(var(--u)*13)}
+.seal{width:calc(var(--u)*11);height:calc(var(--u)*11);top:calc(var(--u)*-5);right:calc(var(--u)*-3);font-size:calc(var(--u)*1.9)}
+.pricebox .plan{padding:0 calc(var(--u)*6)}
+@media (max-aspect-ratio:4/5){
+  .pcard{aspect-ratio:auto;width:100%}
+  .price .val{font-size:calc(var(--u)*10.5)}
+  .seal{width:calc(var(--u)*10);height:calc(var(--u)*10);top:calc(var(--u)*-4.5);right:calc(var(--u)*-1);font-size:calc(var(--u)*1.7)}
+  .pricebox .plan{padding:0 calc(var(--u)*4)}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="hint" id="hint">← → para navegar · toque ou deslize · F para tela cheia</div>
+<canvas id="confetti"></canvas>
+
+<main id="deck">
+
+<!-- 1 · CAPA -->
+<section class="slide s1" data-title="Capa">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:40vmax;height:40vmax;background:#ff6a00;left:-12vmax;top:-14vmax"></div>
+    <div class="blob" style="width:36vmax;height:36vmax;background:#22c33a;right:-10vmax;bottom:-14vmax;animation-delay:-5s"></div>
+  </div>
+  <div class="shape dot" style="width:3vmin;height:3vmin;background:var(--lime);left:8%;top:18%;--t:5s"></div>
+  <div class="shape star" style="width:5vmin;height:5vmin;background:var(--amber);right:10%;top:12%;--t:7s;--r:20deg"></div>
+  <div class="shape sq" style="width:3.4vmin;height:3.4vmin;background:#5fb6ff;left:46%;bottom:14%;--t:6s;--r:30deg;--dl:-2s"></div>
+  <div class="content">
+    <div class="cover">
+      <div>
+        <span class="kicker a" style="--d:0"><i></i>Ujump Park · Uberaba-MG</span>
+        <h1 class="display a" style="--d:.15"><span class="small">Clube Ujump</span><span class="grad">Plano Anual</span></h1>
+        <p class="lead a" style="--d:.3">12 meses de pulos, risadas e adrenalina para a sua família — com preço de quem fica o ano todo.</p>
+        <div class="badge-dez a" style="--d:.5;--an:pop"><b>🎁</b><span>Assine em dezembro e <span class="hl-o">dezembro é grátis!</span></span></div>
+      </div>
+      <div class="logo-stage a" style="--d:.1;--an:drop">
+        <div class="ring r2"></div><div class="ring"></div>
+        <div class="tramp"></div>
+        <div class="logo-disc"><img src="assets/logo.png" alt="Ujump Park"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · O PARQUE -->
+<section class="slide s2" data-title="O parque">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:34vmax;height:34vmax;background:#1a8ae0;right:-10vmax;top:-12vmax"></div>
+  </div>
+  <div class="content"><div class="col">
+    <div class="head">
+      <span class="kicker a" style="--d:0"><i></i>O parque</span>
+      <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Diversão de verdade, <span class="hl-g">o ano inteiro</span></h2>
+    </div>
+    <div class="cards3">
+      <div class="pcard a" style="--d:.25;--c:var(--lime)"><img src="assets/camas.webp" alt="Camas elásticas"><span class="num">01</span><div class="cap"><h3>Camas Elásticas</h3><p>Pule, gire e faça acrobacias em nossas camas elásticas!</p></div></div>
+      <div class="pcard a" style="--d:.4;--c:var(--orange2)"><img src="assets/espuma.webp" alt="Piscina de espuma"><span class="num">02</span><div class="cap"><h3>Piscina de Espuma</h3><p>Mergulhe em um mar de espuma macia e relaxante.</p></div></div>
+      <div class="pcard a" style="--d:.55;--c:#5fb6ff"><img src="assets/ninja.webp" alt="Parque Ninja"><span class="num">03</span><div class="cap"><h3>Parque Ninja</h3><p>Supere obstáculos desafiadores e teste suas habilidades.</p></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3 · COMO FUNCIONA -->
+<section class="slide s3" data-title="Como funciona">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:38vmax;height:38vmax;background:#22c33a;left:-14vmax;bottom:-16vmax"></div>
+  </div>
+  <div class="shape star" style="width:4vmin;height:4vmin;background:var(--lime);right:6%;top:14%;--t:6s"></div>
+  <div class="content">
+    <div class="split">
+      <div>
+        <span class="kicker a" style="--d:0"><i></i>Como funciona o Clube</span>
+        <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Você escolhe <span class="hl-g">os dias.</span><br>A gente garante a <span class="hl-o">diversão.</span></h2>
+        <div class="week a" id="week" style="--d:.35">
+          <div class="day" data-d="0">SEG<span>✦</span></div><div class="day" data-d="1">TER<span>✦</span></div><div class="day" data-d="2">QUA<span>✦</span></div><div class="day" data-d="3">QUI<span>✦</span></div><div class="day" data-d="4">SEX<span>✦</span></div><div class="day" data-d="5">SÁB<span>✦</span></div><div class="day" data-d="6">DOM<span>✦</span></div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step a" style="--d:.3;--an:right"><div class="ic" style="--c:var(--lime)">📅</div><div><h4>Até 3 dias por semana</h4><p>Em qualquer combinação, de segunda a domingo, durante as 4 semanas do mês.</p></div></div>
+        <div class="step a" style="--d:.45;--an:right"><div class="ic" style="--c:var(--orange)">📲</div><div><h4>Agende na Área do Cliente</h4><p>A escolha abre toda segunda-feira e vale até o domingo da mesma semana.</p></div></div>
+        <div class="step a" style="--d:.6;--an:right"><div class="ic" style="--c:#5fb6ff">⚡</div><div><h4>3 sessões por dia</h4><p>Em cada dia agendado, até 3 sessões consecutivas, no horário de funcionamento do parque.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · BENEFÍCIOS -->
+<section class="slide s4" data-title="Benefícios">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:30vmax;height:30vmax;background:#f9ac06;right:-8vmax;top:-10vmax;opacity:.7"></div>
+  </div>
+  <div class="shape dot" style="width:2.6vmin;height:2.6vmin;background:#fff;left:5%;top:20%;--t:4s"></div>
+  <div class="shape star" style="width:5vmin;height:5vmin;background:var(--lime);right:5%;bottom:18%;--t:6s;--r:15deg"></div>
+  <div class="content"><div class="col">
+    <div class="head" style="margin-bottom:0">
+      <span class="kicker a" style="--d:0"><i></i>Benefícios do Plano Anual</span>
+      <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Tudo isso <span style="color:var(--navy)">todo mês</span></h2>
+    </div>
+    <div class="bens">
+      <div class="ben a" style="--d:.25;--an:pop;--c:var(--orange)"><span class="tag">Exclusivo do Anual</span><span class="emoji">🎁</span><div class="big" data-count="5">0</div><h4>convites por mês</h4><p>Para levar quem você quiser, conforme as regras do Clube.</p></div>
+      <div class="ben a" style="--d:.4;--an:pop;--c:var(--club)"><span class="emoji" style="--dl:-.5s">📅</span><div class="big" data-count="3">0</div><h4>dias por semana</h4><p>Durante as 4 semanas do mês.</p></div>
+      <div class="ben a" style="--d:.55;--an:pop;--c:var(--blue)"><span class="emoji" style="--dl:-1s">🤸</span><div class="big" data-count="3">0</div><h4>sessões por dia</h4><p>Em cada dia agendado.</p></div>
+      <div class="ben a" style="--d:.7;--an:pop;--c:#7a2bd6"><span class="emoji" style="--dl:-1.5s">🎉</span><div class="big" data-count="12">0</div><h4>meses de diversão</h4><p>Um ano inteiro de Clube Ujump.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5 · PREÇO -->
+<section class="slide s5" data-title="Preço">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:36vmax;height:36vmax;background:#ff6a00;right:-12vmax;bottom:-16vmax"></div>
+    <div class="blob" style="width:26vmax;height:26vmax;background:#1a8ae0;left:-8vmax;top:-8vmax;animation-delay:-4s"></div>
+  </div>
+  <div class="content">
+    <div class="split">
+      <div>
+        <span class="kicker a" style="--d:0"><i></i>Investimento</span>
+        <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Menos que <span class="hl-o">R$ 4 por dia</span> de diversão garantida</h2>
+        <p class="lead a" style="--d:.25;margin-top:calc(var(--u)*2)">Cobrança recorrente e automática no cartão de crédito. Sem boleto, sem fila, sem esquecer: o Clube simplesmente continua.</p>
+      </div>
+      <div class="pricebox a" style="--d:.3;--an:pop">
+        <div class="seal"><span>12<small>meses</small></span></div>
+        <div class="plan">Clube Ujump · Plano Anual</div>
+        <div class="price"><span class="cur">R$</span><span class="val" data-count="109.99" data-dec="2">0</span><span class="per">/mês</span></div>
+        <div class="chips">
+          <span class="chip">💳 Recorrente no cartão de crédito</span>
+          <span class="chip g">📆 Compromisso de 12 meses</span>
+          <span class="chip o">🎁 + 5 convites por mês</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · BÔNUS DEZEMBRO -->
+<section class="slide s6" data-title="Bônus de dezembro" data-confetti="1">
+  <div class="bg"><div class="grid"></div></div>
+  <div class="content">
+    <div class="bonus">
+      <span class="kicker a" style="--d:0"><i></i>Bônus · só em dezembro</span>
+      <h1 class="display a" style="--d:.15;--an:pop">Dezembro é <span class="free">GRÁTIS!</span></h1>
+      <p class="lead a" style="--d:.35">Assinando em dezembro, você cadastra o cartão agora, o <b>1º mês sai por R$ 0</b> e as cobranças de R$ 109,99 só começam no mês que vem.</p>
+      <div class="months">
+        <div class="mo first" style="--i:0"><b>DEZ</b>R$ 0</div>
+        <div class="mo" style="--i:1"><b>JAN</b>109,99</div><div class="mo" style="--i:2"><b>FEV</b>109,99</div><div class="mo" style="--i:3"><b>MAR</b>109,99</div>
+        <div class="mo" style="--i:4"><b>ABR</b>109,99</div><div class="mo" style="--i:5"><b>MAI</b>109,99</div><div class="mo" style="--i:6"><b>JUN</b>109,99</div>
+        <div class="mo" style="--i:7"><b>JUL</b>109,99</div><div class="mo" style="--i:8"><b>AGO</b>109,99</div><div class="mo" style="--i:9"><b>SET</b>109,99</div>
+        <div class="mo" style="--i:10"><b>OUT</b>109,99</div><div class="mo" style="--i:11"><b>NOV</b>109,99</div>
+      </div>
+      <div class="sumrow">
+        <div class="sum a" style="--d:2.2"><span class="n" data-count="12">0</span><span class="t">meses<br>de Clube</span></div>
+        <div class="sum a" style="--d:2.35"><span class="n o" data-count="11">0</span><span class="t">cobranças<br>de R$ 109,99</span></div>
+      </div>
+      <div class="only a" style="--d:2.6">⏰ Oferta válida só para assinaturas feitas em dezembro</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · COMPARATIVO -->
+<section class="slide s7" data-title="Comparativo">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:30vmax;height:30vmax;background:#22c33a;right:-10vmax;top:20%;opacity:.35"></div>
+  </div>
+  <div class="content"><div class="col">
+    <div class="head" style="margin-bottom:0">
+      <span class="kicker a" style="--d:0"><i></i>Faça as contas</span>
+      <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.4)">Mensal × Anual: <span class="hl-g">a conta é clara</span></h2>
+    </div>
+    <div class="cmp">
+      <div class="pl m a" style="--d:.25;--an:left">
+        <div class="nm">Plano Mensal</div>
+        <div class="pv">R$ <span data-count="139.99" data-dec="2">0</span><small> /mês</small></div>
+        <ul><li><span class="k">Preço por mês</span><span class="v">R$ 139,99</span></li><li><span class="k">Convites por mês</span><span class="v">—</span></li></ul>
+        <hr><div class="tot"><span>12 meses</span><b>R$ 1.679,88</b></div>
+        <div class="foot" style="margin-top:calc(var(--u)*1)">12 × R$ 139,99</div>
+      </div>
+      <div class="pl y a" style="--d:.4;--an:pop">
+        <span class="ribbon">⭐ Melhor escolha</span>
+        <div class="nm" style="color:var(--club)">Plano Anual</div>
+        <div class="pv" style="color:var(--orange)">R$ <span data-count="109.99" data-dec="2">0</span><small> /mês</small></div>
+        <ul><li><span class="k">Preço por mês</span><span class="v">R$ 109,99</span></li><li><span class="k">Convites por mês</span><span class="v">5 🎁</span></li><li><span class="k">12 meses (preço cheio)</span><span class="v">R$ 1.319,88</span></li></ul>
+        <hr><div class="tot"><span>Assinando em dezembro</span><b style="color:var(--club)">R$ 1.209,89</b></div>
+        <div class="foot" style="margin-top:calc(var(--u)*1);color:#5b5680">Dezembro R$ 0 + 11 × R$ 109,99 = 12 meses de Clube</div>
+      </div>
+      <div class="save a" style="--d:.55;--an:right">
+        <div class="row"><span class="lbl">Economia do Anual</span><span class="amt">R$ <span data-count="360" data-dec="2">0</span></span><span class="math">R$ 30 × 12 meses</span></div>
+        <div class="row"><span class="lbl">+ Dezembro grátis</span><span class="amt">R$ <span data-count="109.99" data-dec="2">0</span></span><span class="math">1ª mensalidade por R$ 0</span></div>
+        <div class="row"><span class="lbl">Economia total no ano</span><span class="amt xl">R$ <span data-count="469.99" data-dec="2">0</span></span><span class="math">R$ 1.679,88 − R$ 1.209,89</span></div>
+      </div>
+    </div>
+    <p class="foot a" style="--d:.8">Comparação em 12 meses entre o Plano Mensal (R$ 139,99/mês) e o Plano Anual (R$ 109,99/mês, compromisso de 12 meses). Valores de tabela do Clube Ujump.</p>
+  </div></div>
+</section>
+
+<!-- 8 · PASSO A PASSO -->
+<section class="slide s8" data-title="Como assinar">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:32vmax;height:32vmax;background:#1a8ae0;right:-8vmax;top:-12vmax"></div>
+  </div>
+  <div class="content"><div class="col">
+    <div class="head" style="margin-bottom:0">
+      <span class="kicker a" style="--d:0"><i></i>Como assinar</span>
+      <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.4)">Em 4 passos você <span class="hl-o">já está pulando</span></h2>
+    </div>
+    <div class="howto">
+      <div class="hs a" style="--d:.25;--c:var(--lime)"><div class="n">1</div><h4>Acesse o link</h4><p>Pelo QR Code ou pelo botão “Assine agora”, na aba Club Ujump.</p></div>
+      <div class="hs a" style="--d:.4;--c:var(--orange2)"><div class="n">2</div><h4>Escolha o Plano Anual</h4><p>Clube Ujump – Plano Anual, R$ 109,99 por mês.</p></div>
+      <div class="hs a" style="--d:.55;--c:#5fb6ff"><div class="n">3</div><h4>Cadastre o cartão</h4><p>Em dezembro, o 1º mês sai por R$ 0. As cobranças começam no mês seguinte.</p></div>
+      <div class="hs a" style="--d:.7;--c:var(--amber)"><div class="n">4</div><h4>Agende e pule!</h4><p>Escolha seus dias toda semana na Área do Cliente.</p></div>
+    </div>
+    <div class="good a" style="--d:.9">
+      <span class="t">Bom saber</span>
+      <span class="chip">👶 A partir de 2 anos</span>
+      <span class="chip">🧦 Meia antiderrapante obrigatória</span>
+      <span class="chip">👨‍👧 De 2 a 4 anos, com responsável</span>
+    </div>
+  </div></div>
+</section>
+
+<!-- 9 · CTA -->
+<section class="slide s9" data-title="Assine agora" data-confetti="1">
+  <div class="bg"><div class="grid"></div>
+    <div class="blob" style="width:40vmax;height:40vmax;background:#ff6a00;left:-14vmax;bottom:-18vmax"></div>
+    <div class="blob" style="width:30vmax;height:30vmax;background:#22c33a;right:-8vmax;top:-10vmax;animation-delay:-6s"></div>
+  </div>
+  <div class="shape star" style="width:4.4vmin;height:4.4vmin;background:var(--amber);left:6%;top:12%;--t:5s"></div>
+  <div class="shape dot" style="width:2.6vmin;height:2.6vmin;background:var(--lime);right:42%;top:10%;--t:6s"></div>
+  <div class="content">
+    <div class="cta">
+      <div>
+        <span class="kicker a" style="--d:0"><i></i>Só em dezembro: dezembro grátis</span>
+        <h1 class="display a" style="--d:.15"><span class="grad">Assine agora</span></h1>
+        <p class="lead a" style="--d:.3">Clube Ujump – Plano Anual por <b>R$ 109,99/mês</b>. Assinando em dezembro, o 1º mês é por nossa conta.</p>
+        <a class="btn a" id="ctaBtn" style="--d:.45;--an:pop" target="_blank" rel="noopener">Assine agora <span>→</span></a>
+        <span class="url a" style="--d:.6"><a id="ctaUrl" target="_blank" rel="noopener"></a></span>
+      </div>
+      <div class="qrwrap a" style="--d:.35;--an:drop">
+        <div class="qr"><img src="assets/qr.svg" alt="QR Code para assinar o Clube Ujump"><div class="lbl">Aponte a câmera<small>e assine em segundos</small></div></div>
+        <img class="dino" src="assets/dino.png" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="ui">
+  <div class="brand"><img src="assets/favicon.png" alt=""><span>Ujump Park · Clube Ujump</span></div>
+  <div class="dots" id="dots"></div>
+  <div class="ctrls">
+    <button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</div>
+
+<script>
+/* Link do botão "Assine agora". Para trocar: altere aqui e gere o QR com  python3 gerar-qr.py "<novo link>" */
+const CTA_URL = "https://ingressosujump.com.br/comprar/uberaba?aba=club-ujump";
+
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const dots=document.getElementById('dots');
+  const prog=document.getElementById('progress');
+  let cur=-1, lock=false;
+  document.getElementById('ctaBtn').href=CTA_URL;
+  const u=document.getElementById('ctaUrl'); u.href=CTA_URL; u.textContent=CTA_URL.replace(/^https?:\/\//,'');
+
+  slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.dataset.title);b.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(b)});
+
+  const fmt=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+  function counters(s){
+    s.querySelectorAll('[data-count]').forEach(el=>{
+      const to=parseFloat(el.dataset.count), d=+(el.dataset.dec||0);
+      const host=el.closest('.a'); const delay=host?parseFloat(getComputedStyle(host).getPropertyValue('--d')||0)*1000+350:300;
+      const dur=1500; el.textContent=fmt(0,d);
+      clearTimeout(el._t); cancelAnimationFrame(el._r);
+      el._t=setTimeout(()=>{const t0=performance.now();
+        const tick=t=>{const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,4); el.textContent=fmt(to*e,d); if(p<1) el._r=requestAnimationFrame(tick); else el.textContent=fmt(to,d)};
+        el._r=requestAnimationFrame(tick)},delay);
+    });
+  }
+  function week(s){
+    const days=[...s.querySelectorAll('.day')]; if(!days.length) return;
+    days.forEach(d=>d.classList.remove('on'));
+    const combos=[[0,2,4],[1,3,5],[5,6,2],[0,4,6]]; let k=0;
+    clearInterval(s._w);
+    const show=()=>{days.forEach(d=>d.classList.remove('on'));combos[k%combos.length].forEach((i,j)=>setTimeout(()=>days[i].classList.add('on'),j*180));k++};
+    setTimeout(show,900); s._w=setInterval(show,2600);
+  }
+  function go(i){
+    if(i<0||i>=slides.length||i===cur||lock) return;
+    lock=true; setTimeout(()=>lock=false,450);
+    slides.forEach((s,j)=>{s.classList.toggle('active',j===i);s.classList.toggle('before',j<i); if(j!==i) clearInterval(s._w)});
+    cur=i;
+    [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+    prog.style.width=((i+1)/slides.length*100)+'%';
+    const s=slides[i];
+    // reinicia animações
+    s.querySelectorAll('.a,.mo').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
+    counters(s); week(s);
+    if(s.dataset.confetti) setTimeout(()=>confetti(s.classList.contains('s6')?260:160),s.classList.contains('s6')?700:900);
+    history.replaceState(null,'','#'+(i+1));
+  }
+  const next=()=>go(cur+1), prev=()=>go(cur-1);
+  document.getElementById('next').onclick=e=>{e.stopPropagation();next()};
+  document.getElementById('prev').onclick=e=>{e.stopPropagation();prev()};
+  const fsBtn=document.getElementById('fs');
+  function toggleFS(){const d=document; if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement)} else {(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
+  fsBtn.onclick=e=>{e.stopPropagation();toggleFS()};
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='Home') go(0); else if(e.key==='End') go(slides.length-1);
+    else if(e.key==='f'||e.key==='F') toggleFS();
+    else if(/^[1-9]$/.test(e.key)) go(+e.key-1);
+    hideHint();
+  });
+  // clique: metade direita avança, esquerda volta
+  document.getElementById('deck').addEventListener('click',e=>{
+    if(e.target.closest('a,button')||moved) return;
+    (e.clientX>innerWidth*0.35?next:prev)(); hideHint();
+  });
+  // swipe
+  let sx=0,sy=0,moved=false;
+  addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;moved=false},{passive:true});
+  addEventListener('touchmove',e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12)moved=true},{passive:true});
+  addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){dx<0?next():prev();hideHint()}
+    else if(Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)*1.5){dy<0?next():prev();hideHint()}
+    setTimeout(()=>moved=false,50)});
+  // roda do mouse
+  let wl=0; addEventListener('wheel',e=>{const n=Date.now(); if(n-wl<900||Math.abs(e.deltaY)<25) return; wl=n; e.deltaY>0?next():prev()},{passive:true});
+  const hint=document.getElementById('hint'); function hideHint(){hint.classList.add('hide')} setTimeout(hideHint,4500);
+
+  /* ---------- confete ---------- */
+  const cv=document.getElementById('confetti'), cx=cv.getContext('2d'); let parts=[], raf=null;
+  function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+  size(); addEventListener('resize',size);
+  const cols=['#ff6a00','#f9ac06','#c6f432','#22c33a','#1a8ae0','#ffffff','#ff4fa3'];
+  window.confetti=function(n){
+    const W=cv.width,H=cv.height,r=devicePixelRatio;
+    for(let i=0;i<n;i++){const side=i%2; parts.push({x:side?W*1.02:-W*.02,y:H*(.55+Math.random()*.35),vx:(side?-1:1)*(6+Math.random()*13)*r,vy:-(12+Math.random()*16)*r,s:(6+Math.random()*9)*r,a:Math.random()*6,va:(Math.random()-.5)*.35,c:cols[i%cols.length],sh:Math.random()<.35?1:0,life:0})}
+    for(let i=0;i<n/2;i++){parts.push({x:Math.random()*W,y:-20*r-Math.random()*H*.4,vx:(Math.random()-.5)*3*r,vy:(2+Math.random()*3)*r,s:(6+Math.random()*8)*r,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[i%cols.length],sh:Math.random()<.35?1:0,life:0})}
+    if(!raf) loop();
+  };
+  function loop(){
+    const W=cv.width,H=cv.height,r=devicePixelRatio; cx.clearRect(0,0,W,H);
+    parts=parts.filter(p=>p.y<H+60*r&&p.life<600);
+    for(const p of parts){p.life++;p.vy+=.32*r;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
+      if(p.sh){cx.beginPath();cx.arc(0,0,p.s*.45,0,7);cx.fill()} else {cx.scale(1,Math.cos(p.life*.12));cx.fillRect(-p.s/2,-p.s*.3,p.s,p.s*.6)}
+      cx.restore()}
+    if(parts.length) raf=requestAnimationFrame(loop); else {raf=null;cx.clearRect(0,0,W,H)}
+  }
+
+  const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  go(start);
+  addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1; if(n!==cur) go(n)});
+})();
+</script>
+</body>
+</html>
