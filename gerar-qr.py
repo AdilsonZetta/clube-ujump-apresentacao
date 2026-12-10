@@ -1,7 +1,7 @@
 # Gera assets/qr.svg com o link do botão "Assine agora".
 # Uso: python3 gerar-qr.py "https://ingressosujump.com.br/a/SEU_CODIGO"   (requer: pip install qrcode)
 import sys, qrcode
-url = sys.argv[1] if len(sys.argv) > 1 else "https://ingressosujump.com.br/comprar/uberaba?aba=club-ujump"
+url = sys.argv[1] if len(sys.argv) > 1 else "https://ingressosujump.com.br/a/A5E4CB1"
 q = qrcode.QRCode(border=2, error_correction=qrcode.constants.ERROR_CORRECT_M)
 q.add_data(url); q.make(fit=True)
 m = q.get_matrix(); n = len(m)
