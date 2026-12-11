@@ -500,6 +500,13 @@ h2.display{font-size:calc(var(--u)*7)}
 .pchips{margin-top:calc(var(--u)*1.8)}
 .pgift{margin-top:calc(var(--u)*1.6)}
 .pmes{font-size:calc(var(--u)*3.4)}
+.invite-badge{display:none;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin-top:calc(var(--u)*1.3);padding:calc(var(--u)*.45) calc(var(--u)*1.6);border-radius:99px;font-weight:700;font-size:calc(var(--u)*1.4);line-height:1.25;letter-spacing:.01em;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.92)}
+.invite-badge.on{display:flex}
+.invite-badge.ok{color:#e9ffb0;background:rgba(198,244,50,.12);border-color:rgba(198,244,50,.4)}
+.invite-badge.expired{color:#ffe1d6;background:rgba(255,90,40,.14);border-color:rgba(255,170,140,.42)}
+@media (max-aspect-ratio:4/5){
+  .cta .invite-badge{margin-left:auto;margin-right:auto}
+}
 @media (max-aspect-ratio:4/5){
   .pstage{padding:calc(var(--u)*2) 0 calc(var(--u)*1.6)}
   .pbig .val{font-size:calc(var(--u)*13.5)}
@@ -653,6 +660,7 @@ h2.display{font-size:calc(var(--u)*7)}
         <span class="chip g a" style="--d:1.35;--an:pop">📆 12 meses de Clube</span>
       </div>
       <div class="pgift a" style="--d:1.6;--an:pop">🎁 Assinando em dezembro, o 1º mês é grátis!</div>
+      <div class="invite-badge" data-invite-badge hidden></div>
     </div>
   </div>
 </section>
@@ -722,6 +730,7 @@ h2.display{font-size:calc(var(--u)*7)}
         <p class="lead a" style="--d:.3">Clube Ujump – Plano Anual por <b>R$ 109,99/mês</b>. Assinando em dezembro, o 1º mês é por nossa conta.</p>
         <a class="btn a" id="ctaBtn" style="--d:.45;--an:pop" target="_blank" rel="noopener">Assine agora <span>→</span></a>
         <span class="url a" style="--d:.6"><a id="ctaUrl" target="_blank" rel="noopener"></a></span>
+        <div class="invite-badge" data-invite-badge hidden></div>
       </div>
       <div class="qrwrap a" style="--d:.35;--an:drop">
         <div class="qr"><img src="assets/qr.svg" alt="QR Code para assinar o Clube Ujump"><div class="lbl">Aponte a câmera<small>e assine em segundos</small></div></div>
@@ -743,17 +752,64 @@ h2.display{font-size:calc(var(--u)*7)}
   </div>
 </div>
 
+<script src="assets/qrcode-generator.js"></script>
 <script>
-/* Link do botão "Assine agora". Para trocar: altere aqui e gere o QR com  python3 gerar-qr.py "<novo link>" */
+/* Link padrão do botão "Assine agora" (sem ?c=). Para trocar: altere aqui e gere o QR com  python3 gerar-qr.py "<novo link>" */
 const CTA_URL = "https://ingressosujump.com.br/a/A5E4CB1";
+/* Convite pessoal: ?c=TOKEN (6–32, URL-safe) aponta botão e QR para /c/TOKEN. */
+const INVITE_RE = /^[A-Za-z0-9_-]{6,32}$/;
+const inviteParam = new URLSearchParams(location.search).get('c') || '';
+const INVITE_TOKEN = INVITE_RE.test(inviteParam) ? inviteParam : '';
+const CTA_HREF = INVITE_TOKEN ? 'https://ingressosujump.com.br/c/' + INVITE_TOKEN : CTA_URL;
 
 (function(){
   const slides=[...document.querySelectorAll('.slide')];
   const dots=document.getElementById('dots');
   const prog=document.getElementById('progress');
   let cur=-1, lock=false;
-  document.getElementById('ctaBtn').href=CTA_URL;
-  const u=document.getElementById('ctaUrl'); u.href=CTA_URL; u.textContent=CTA_URL.replace(/^https?:\/\//,'');
+  document.getElementById('ctaBtn').href=CTA_HREF;
+  const u=document.getElementById('ctaUrl'); u.href=CTA_HREF; u.textContent=CTA_HREF.replace(/^https?:\/\//,'');
+
+  if(INVITE_TOKEN){
+    try{
+      const img=document.querySelector('.qr img');
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qrSvg(CTA_HREF));
+    }catch(e){}
+    openInvite(INVITE_TOKEN);
+  }
+
+  function qrSvg(text){
+    const qr=qrcode(0,'M'); qr.addData(text); qr.make();
+    const n=qr.getModuleCount(), border=2, size=n+border*2;
+    let rects='';
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(qr.isDark(y,x))
+      rects+='<rect x="'+(x+border)+'" y="'+(y+border)+'" width="1.02" height="1.02"/>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+size+' '+size+'" shape-rendering="crispEdges"><rect width="'+size+'" height="'+size+'" fill="#fff"/><g fill="#0a0420">'+rects+'</g></svg>';
+  }
+  function showInvite(text, kind){
+    document.querySelectorAll('[data-invite-badge]').forEach(el=>{
+      el.textContent=text;
+      el.classList.remove('ok','expired');
+      el.classList.add('on', kind);
+      el.hidden=false;
+    });
+  }
+  function offerUntil(iso){
+    const d=new Date(iso);
+    if(!iso || Number.isNaN(d.getTime())) return '';
+    const hh=String(d.getHours()).padStart(2,'0'), mm=String(d.getMinutes()).padStart(2,'0');
+    return 'Oferta 1º mês grátis válida até '+hh+':'+mm;
+  }
+  function openInvite(token){
+    fetch('https://ingressosujump.com.br/api/public/invite-open?c='+encodeURIComponent(token), {method:'POST'})
+      .then(res=>{ if(!res.ok) throw new Error('invite'); return res.json(); })
+      .then(data=>{
+        if(!data || typeof data.valid!=='boolean') return;
+        if(data.valid){ const label=offerUntil(data.expires_at); if(label) showInvite(label,'ok'); }
+        else showInvite('Este convite expirou','expired');
+      })
+      .catch(()=>{});
+  }
 
   slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.dataset.title);b.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(b)});
 
