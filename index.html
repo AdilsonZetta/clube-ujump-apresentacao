@@ -597,7 +597,7 @@ h2.display{font-size:calc(var(--u)*7)}
         <h2 class="display a" style="--d:.1;margin-top:calc(var(--u)*1.6)">Você escolhe os dias, <span class="hl-g">reserva</span> e <span class="hl-o">pula!</span></h2>
         <div class="cl">
           <div class="cli a" style="--d:.3;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A agenda abre toda segunda-feira<small>e vale até o domingo da mesma semana</small></span></div>
-          <div class="cli a" style="--d:.55;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Escolha até 3 dias por semana<small>em qualquer combinação, de segunda a domingo, nas 4 semanas do mês</small></span></div>
+          <div class="cli a" style="--d:.55;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Agende 2 dias na semana e 1 no sábado ou domingo<small>dois dias de segunda a sexta, mais um dia no fim de semana, nas 4 semanas do mês</small></span></div>
           <div class="cli a" style="--d:.8;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Até 3 sessões em cada dia agendado<small>no horário de funcionamento do parque</small></span></div>
           <div class="cli a" style="--d:1.05;--an:left"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Confirme e pronto: é só vir pular!</span></div>
         </div>
@@ -605,7 +605,7 @@ h2.display{font-size:calc(var(--u)*7)}
       <div class="phone a" id="phone" style="--d:.25;--an:pop">
         <div class="top"><img src="assets/favicon.png" alt=""><span style="color:#6a6588">Área do Cliente</span></div>
         <div class="ttl">Escolha seus dias</div>
-        <div class="sub">Agenda desta semana · até 3 dias</div>
+        <div class="sub">Agenda desta semana · 2 dias na semana + 1 no fim de semana</div>
         <div class="dlist"><div class="dl" data-i="0"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Segunda<span class="ss">3 sessões</span></div><div class="dl" data-i="1"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Terça<span class="ss">3 sessões</span></div><div class="dl" data-i="2"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quarta<span class="ss">3 sessões</span></div><div class="dl" data-i="3"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quinta<span class="ss">3 sessões</span></div><div class="dl" data-i="4"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sexta<span class="ss">3 sessões</span></div><div class="dl" data-i="5"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sábado<span class="ss">3 sessões</span></div><div class="dl" data-i="6"><span class="cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Domingo<span class="ss">3 sessões</span></div></div>
         <div class="cnt"><span>Dias escolhidos</span><b><span id="dcount">0</span>/3</b></div>
         <button class="cbtn" id="cbtn" tabindex="-1">Confirmar reserva</button>
@@ -838,7 +838,7 @@ const CTA_HREF = INVITE_TOKEN ? 'https://ingressosujump.com.br/c/' + INVITE_TOKE
     const rows=[...s.querySelectorAll('.dl')]; if(!rows.length) return;
     const cnt=s.querySelector('#dcount'), btn=s.querySelector('#cbtn'), toast=s.querySelector('#toast');
     (s._bt||[]).forEach(clearTimeout); s._bt=[];
-    const combos=[[1,3,5],[0,2,6],[4,5,6]]; s._k=(s._k||0);
+    const combos=[[1,3,5],[0,2,6],[2,4,5]]; s._k=(s._k||0);
     const run=()=>{
       rows.forEach(r=>r.classList.remove('on')); cnt.textContent='0'; btn.classList.remove('ready','press'); toast.classList.remove('show');
       const c=combos[s._k++%combos.length]; const T=t=>s._bt.push(setTimeout(t[1],t[0]));
